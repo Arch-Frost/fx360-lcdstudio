@@ -166,7 +166,13 @@ Stop interrupts an alignment wait and discards the prepared frame; pause/sleep a
 
 In the **composition editor**, use **LCD brightness** above the canvas to adjust the whole panel from **0% to 100%**. The selected level is stored in the design and takes effect when it is shown on the LCD. Use **Visualize on LCD** to try the adjustment before saving. Returning from a trial restores the previous design and its brightness. Studio sends the level between complete frames and reapplies it when reopening the LCD with that design. The desktop preview keeps the original image colors. Standby uses the current device brightness.
 
-Designs without a saved brightness leave the device level alone at startup. After using a design that sets brightness, switching to a design without a saved level restores 100% on the same output device during that session. The available values are device levels, with no luminance calibration. At 0%, the tested FX360 dimmed and kept its content visible. See [display brightness](protocol.md#display-brightness).
+Designs without a saved brightness leave the device level alone at startup. After using a design that sets brightness, switching to a design without a saved level restores 100% on the same output device during that session. The available values are device levels, with no luminance calibration. At 0%, the tested FX240 dimmed and kept its content visible. See [display brightness](protocol.md#display-brightness).
+
+## Using alongside SignalRGB
+
+SignalRGB includes an `ID-Cooling FX-LCD` plugin for the same `2000:3000` display. Only one program should drive the LCD at a time, and Studio's device lock does not stop SignalRGB. To use Studio, disable **ID-Cooling FX-LCD** under SignalRGB's Devices page. SignalRGB can keep controlling other RGB devices.
+
+When SignalRGB releases the LCD, it hands the panel back to its standalone mode. Studio sends `DIS` whenever it opens output, so it recovers from this without a power cycle; see [display mode entry](protocol.md#display-mode-entry). SignalRGB's bundled plugin (2.5.86) sets brightness to 25 when it starts and offers no brightness setting. Studio designs without a saved brightness keep whatever level was last set, so use an editor design with **LCD brightness**, or override the plugin. A plugin file with the same name in `~/Documents/WhirlwindFX/Plugins` replaces the bundled one and survives SignalRGB updates. A local copy that sends a configurable `LIG` level instead of the fixed `0x19` worked on one FX360. This repository does not distribute SignalRGB plugins.
 
 ## Advanced output timing
 

@@ -1,6 +1,6 @@
 # Validation status
 
-**Scope:** Arch Linux x86_64, one FX240. Other distributions, hardware revisions, and clean-machine installation are untested. This is an experimental baseline. The [aggregate evidence](evidence.json) retains the measurements supporting these statements; exploratory reports and visual tuning steps are omitted from the current documentation.
+**Scope:** Arch Linux x86_64, one FX240 (upstream) and one FX360 (this fork; see [FX360 fork checks](#fx360-fork-checks)). Other distributions, hardware revisions, and clean-machine installation are untested. This is an experimental baseline. The [aggregate evidence](evidence.json) retains the measurements supporting these statements; exploratory reports and visual tuning steps are omitted from the current documentation.
 
 ## What has been checked
 
@@ -17,6 +17,23 @@
 | GIF editor and resources | Complete long-GIF loops and suspend/resume with saved profiles and temporary editor trials passed initial owner checks. A 30-minute run showed stable PSS and process/thread/descriptor counts. These are limited Arch observations; see [performance](performance.md#long-gif-playback). |
 | FPS | 24 FPS remains the default; 1–60 host FPS is editable in Advanced settings in 0.3.0a1. Higher rates are experimental and not optically certified. Earlier instrument trials are summarized in [performance](performance.md). Spatial cuts remain [unresolved](tearing.md). |
 | Publication checks | Source/history/archive candidate scans and dependency metadata were reviewed; this is not a formal security audit. [GitHub Actions passed](https://github.com/sebitaandrut/fx240-lcdstudio/actions/runs/41365473570) for Python 3.11/3.13 core jobs and a Python 3.13 offscreen Qt/QML job on Ubuntu runners; this is software CI, not Ubuntu hardware validation. |
+
+The table above records upstream FX240 results.
+
+## FX360 fork checks
+
+Checked on 2026-11-26 on one ID-COOLING FX360 LCD under Arch Linux x86_64 (Ryzen with `k10temp`, Radeon with `amdgpu`, KDE Plasma on Wayland). Results come from one machine and one unit.
+
+| Area | Result and scope |
+| --- | --- |
+| Device identity | The display enumerates as USB HID `2000:3000` with the same 1024-byte output report as the FX240; see [FX360 LCD interface](protocol.md#fx360-lcd-interface). |
+| Automated checks | All 224 source tests passed before and after the FX360 rename and the `DIS` change, with Qt tests running offscreen. Synthetic transports do not establish hardware behavior. |
+| Arch package | The PKGBUILD built `fx360-lcd-studio-git` from this fork at commit `2758d67`. pacman installed it, and the frozen self-test reported `errors: []` and `hid_open_attempts: 0`. |
+| Physical output | The installed GUI auto-detected the LCD and displayed live designs, as observed by the owner. Before the `DIS` change, frames were written without errors but not shown after SignalRGB had released the panel; see [display mode entry](protocol.md#display-mode-entry). |
+| Sensors | CPU (`k10temp`) and both AMD GPUs (`amdgpu`) produced readings. |
+| SignalRGB | Studio drove the LCD while SignalRGB kept running with its FX-LCD device disabled. A local SignalRGB plugin override with configurable brightness loaded and worked as expected. |
+
+Not yet checked on the FX360: suspend/resume, reboot and shutdown standby, login autostart, long GIF playback, multi-hour stability, higher FPS settings, and tearing.
 
 ## Lifecycle limits
 

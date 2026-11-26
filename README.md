@@ -4,7 +4,7 @@ An experimental native Linux application for the **ID-COOLING FX360 LCD**, built
 
 This is a fork of [FX240 LCD STUDIO](https://github.com/sebitaandrut/fx240-lcdstudio) by sebitaandrut, renamed for the FX360 LCD. The FX360 LCD and FX240 LCD share the same pump-head display: a 240 × 240 panel behind USB HID `2000:3000` with the same 1024-byte output report. The coolers differ only in radiator size and fan count, which this software never touches.
 
-**Upstream testing: Arch Linux x86_64 only, with one FX240.** FX360 support in this fork rests on a matching USB identity and HID report descriptor; FX360 hardware results are not yet recorded in the validation documents. This unofficial project controls the LCD, not the pump, fans, or RGB. Other distributions, hardware revisions, and clean-machine installation remain unverified.
+**Tested on Arch Linux x86_64 only: one FX240 upstream, and one FX360 in this fork.** On the FX360, the pacman package installed, passed its self-test, and displayed live designs with CPU/GPU readings. Suspend, reboot/shutdown standby, and long runs are not yet checked on the FX360; see [validation](docs/validation.md#fx360-fork-checks). This unofficial project controls the LCD, not the pump, fans, or RGB. Other distributions, hardware revisions, and clean-machine installation remain unverified.
 
 ## Features
 

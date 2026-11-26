@@ -19,7 +19,7 @@ Before opening a device, the sender rejects paths other than `/dev/hidrawN`. It 
 
 ## FX360 LCD interface
 
-On one FX360 LCD under Arch Linux, the display enumerates as `2000:3000` ("HOTSPOTEKUSB HID DEMO", `bcdDevice` 0.02, bus-powered, 450 mA) with a single HID interface bound to `hid-generic`. It has an interrupt OUT endpoint of 1024 bytes and an interrupt IN endpoint of 512 bytes. Its 54-byte report descriptor declares a vendor-defined page (`0xFFA0`) without report IDs: a 512-byte input report and a 1024-byte output report. That matches the framing above, including the leading zero report-number byte per write. This is a descriptor comparison, not a capture of the official application or a physical display trial.
+On one FX360 LCD under Arch Linux, the display enumerates as `2000:3000` ("HOTSPOTEKUSB HID DEMO", `bcdDevice` 0.02, bus-powered, 450 mA) with a single HID interface bound to `hid-generic`. It has an interrupt OUT endpoint of 1024 bytes and an interrupt IN endpoint of 512 bytes. Its 54-byte report descriptor declares a vendor-defined page (`0xFFA0`) without report IDs: a 512-byte input report and a 1024-byte output report. That matches the framing above, including the leading zero report-number byte per write. Studio's `DRA` images subsequently displayed on this unit after `DIS` mode entry (below), and a `LIG` level of 100 in Studio's framing raised the backlight. No capture of the official application was made on the FX360.
 
 ## Verification and limits
 
