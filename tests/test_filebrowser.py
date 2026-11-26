@@ -14,7 +14,7 @@ from unittest.mock import patch
 @unittest.skipUnless(importlib.util.find_spec('PySide6'),'Optional Qt dependency missing')
 class FileBrowserTests(unittest.TestCase):
     def test_scan_rejects_special_files_and_is_bounded(self):
-        from fx240.filebrowser import scan_folder
+        from fx360.filebrowser import scan_folder
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder);(root/'Nested').mkdir();(root/'image.PNG').write_bytes(b'synthetic')
             (root/'font.ttf').write_bytes(b'synthetic');(root/'notes.txt').write_text('synthetic')
@@ -25,30 +25,30 @@ class FileBrowserTests(unittest.TestCase):
             self.assertFalse(notice)
             entries,_=scan_folder(root,'font')
             self.assertEqual([item['name'] for item in entries],['Nested','font.ttf'])
-            with patch('fx240.filebrowser.MAX_ENTRIES',2):
+            with patch('fx360.filebrowser.MAX_ENTRIES',2):
                 entries,notice=scan_folder(root,'image')
             self.assertLessEqual(len(entries),2);self.assertIn('large',notice)
             self.assertIn('could not be read',scan_folder(root/'missing','image')[1])
 
     def test_shortcuts_use_configured_existing_folders(self):
-        from fx240.filebrowser import standard_locations
+        from fx360.filebrowser import standard_locations
         from PySide6.QtCore import QStandardPaths
         with tempfile.TemporaryDirectory() as folder:
             home=Path(folder);downloads=home/'Descargas';downloads.mkdir()
             mapping={QStandardPaths.HomeLocation:str(home),QStandardPaths.DownloadLocation:str(downloads),
                      QStandardPaths.PicturesLocation:str(home/'missing'),QStandardPaths.DocumentsLocation:str(home),QStandardPaths.DesktopLocation:''}
-            with patch('fx240.filebrowser.QStandardPaths.writableLocation',side_effect=mapping.get):
+            with patch('fx360.filebrowser.QStandardPaths.writableLocation',side_effect=mapping.get):
                 self.assertEqual(standard_locations(),[{'label':'Home','path':str(home)},{'label':'Downloads','path':str(downloads)}])
 
     def test_slow_navigation_is_coalesced_and_cancelled(self):
-        from fx240.filebrowser import LocalFileBrowser
+        from fx360.filebrowser import LocalFileBrowser
         from PySide6.QtCore import QCoreApplication
         app=QCoreApplication.instance() or QCoreApplication([])
         gate=threading.Event();started=threading.Event();calls=[]
         def scan(path,kind):
             calls.append((path,kind));started.set();gate.wait(3)
             return [{'name':kind,'path':str(Path(path)/(kind+'.png')),'folder':False}],''
-        with tempfile.TemporaryDirectory() as folder,patch('fx240.filebrowser.scan_folder',side_effect=scan),patch('fx240.filebrowser.standard_locations',return_value=[{'label':'Home','path':folder}]):
+        with tempfile.TemporaryDirectory() as folder,patch('fx360.filebrowser.scan_folder',side_effect=scan),patch('fx360.filebrowser.standard_locations',return_value=[{'label':'Home','path':folder}]):
             browser=LocalFileBrowser();browser.open('image','');self.assertTrue(started.wait(1))
             browser.go(str(Path(folder)/'first'));browser.go(str(Path(folder)/'second'))
             browser.cancel();browser.open('font','');gate.set()
@@ -62,19 +62,19 @@ class FileBrowserTests(unittest.TestCase):
             browser.cancel()
 
     def test_studio_config_override_preserves_desktop_environment(self):
-        from fx240.gui import desktop_storage
-        from fx240.cli import main
+        from fx360.gui import desktop_storage
+        from fx360.cli import main
         import contextlib,io
         with tempfile.TemporaryDirectory() as folder,patch.dict(os.environ,{'XDG_CONFIG_HOME':'/synthetic/system-config'}):
             prefs,startup=desktop_storage(Path(folder))
-            self.assertEqual(prefs.path,Path(folder)/'fx240-linux/settings.json')
-            self.assertEqual(startup.path,Path(folder)/'autostart/org.fx240lcdstudio.desktop')
+            self.assertEqual(prefs.path,Path(folder)/'fx360-linux/settings.json')
+            self.assertEqual(startup.path,Path(folder)/'autostart/org.fx360lcdstudio.desktop')
             self.assertEqual(startup.command[-2:],('--config-home',folder))
             self.assertEqual(os.environ['XDG_CONFIG_HOME'],'/synthetic/system-config')
             with self.assertRaises(ValueError):desktop_storage('relative')
             with contextlib.redirect_stderr(io.StringIO()),self.assertRaises(SystemExit):main(['gui','--config-home','relative'])
             with contextlib.redirect_stderr(io.StringIO()),self.assertRaises(SystemExit):main(['sensors','--config-home',folder])
-            with patch('fx240.gui.launch',return_value=0) as launch,patch('fx240.guard.StandbyGuard'),patch('fx240.lifecycle.LifecycleTrace'):
+            with patch('fx360.gui.launch',return_value=0) as launch,patch('fx360.guard.StandbyGuard'),patch('fx360.lifecycle.LifecycleTrace'):
                 self.assertEqual(main(['gui','--config-home',folder]),0)
                 self.assertEqual(launch.call_args.args[0].config_home,Path(folder))
 
@@ -88,9 +88,9 @@ from PySide6.QtCore import QObject,QPointF,QMetaObject,Qt
 from PySide6.QtTest import QTest
 from PySide6.QtQuick import QQuickWindow
 from PIL import Image
-from fx240.gui import create_engine,dispose_engine
-from fx240.session import Settings,Session
-from fx240.preferences import Preferences
+from fx360.gui import create_engine,dispose_engine
+from fx360.session import Settings,Session
+from fx360.preferences import Preferences
 app=QApplication([]);app.setQuitOnLastWindowClosed(False)
 transport=Mock(side_effect=AssertionError('No real USB'))
 def wait(condition):
@@ -110,7 +110,7 @@ with tempfile.TemporaryDirectory() as folder:
     root=Path(folder);downloads=root/'Descargas';downloads.mkdir();nested=downloads/'Samples';nested.mkdir()
     Image.new('RGB',(32,32),'#73dfc1').save(nested/'sample.png')
     locations=[{'label':'Home','path':str(root)},{'label':'Downloads','path':str(downloads)}]
-    with patch('fx240.gui.find_devices',return_value=[]),patch('fx240.filebrowser.standard_locations',return_value=locations):
+    with patch('fx360.gui.find_devices',return_value=[]),patch('fx360.filebrowser.standard_locations',return_value=locations):
         engine,bridge=create_engine(app,Settings(),preferences=Preferences(root/'config/settings.json'),provider=lambda:[],session_factory=lambda *a,**k:Session(*a,transport_factory=transport,**k))
         window=engine.rootObjects()[0];window.setProperty('page',4);QTest.qWait(100)
         picker=window.findChild(QObject,'mediaAssetPicker');browser=picker.findChild(QObject,'assetBrowser')

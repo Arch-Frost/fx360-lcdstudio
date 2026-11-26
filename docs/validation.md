@@ -24,7 +24,7 @@ Reboot trials launched from the development environment failed standby; the same
 
 The worker is asked to pause on logind shutdown preparation, with a bounded wait for standby/output release before preferences are saved. Qt exit and signal handlers provide orderly cleanup; a small headless process forked before Qt attempts standby after unexpected GUI loss. Normal worker completion disarms it. Physical standby after loss of an owned virtual display and a private simulated logind notification also passed; neither test alone was counted as an OS reboot pass.
 
-GUI mode keeps a bounded private event trace at `$XDG_STATE_HOME/fx240-linux/shutdown.jsonl`, defaulting to `~/.local/state/fx240-linux/shutdown.jsonl`. It contains only allowlisted event codes and relative seconds, with mode 0600 and an approximately 64 KiB limit. It contains no selected device, sensor value, identifier, or arbitrary error text. Output release is not optical proof; the hardware confirmations above are separate observations.
+GUI mode keeps a bounded private event trace at `$XDG_STATE_HOME/fx360-linux/shutdown.jsonl`, defaulting to `~/.local/state/fx360-linux/shutdown.jsonl`. It contains only allowlisted event codes and relative seconds, with mode 0600 and an approximately 64 KiB limit. It contains no selected device, sensor value, identifier, or arbitrary error text. Output release is not optical proof; the hardware confirmations above are separate observations.
 
 No removal of USB standby power or complete loss of device state was verified. Initial packaged suspend/resume checks with active output and manually paused output are owner-reported; the paused LCD remained in standby after wake. The trace does not independently identify the OS sleep event. Repeated suspend cycles, reconnect recovery, and multi-hour stability remain unverified.
 
@@ -36,7 +36,7 @@ python3 -m venv .venv
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-Without the desktop extra, optional Qt checks may be skipped. For a built executable, `./dist/fx240-lcd-studio self-test` loads the QML/assets with synthetic readings and never opens USB or saves preferences. It does not replace native-desktop or hardware tests.
+Without the desktop extra, optional Qt checks may be skipped. For a built executable, `./dist/fx360-lcd-studio self-test` loads the QML/assets with synthetic readings and never opens USB or saves preferences. It does not replace native-desktop or hardware tests.
 
 ## Remaining stable-release checks
 

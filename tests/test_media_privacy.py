@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from PIL import Image
-from fx240.media import encode,load
+from fx360.media import encode,load
 
 
 class MediaPrivacyTests(unittest.TestCase):

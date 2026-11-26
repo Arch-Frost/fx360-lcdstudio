@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Compare captured FX240 output payloads with a generated image's reports.
+"""Compare captured FX360 output payloads with a generated image's reports.
 
 Requires tshark and a private, full-length usbmon capture. Prints only a
 summary; never embeds captured payloads, serial numbers, or absolute paths.
@@ -11,8 +11,8 @@ import json
 import shutil
 import subprocess
 from pathlib import Path
-from fx240.media import encode, load
-from fx240.protocol import build_reports
+from fx360.media import encode, load
+from fx360.protocol import build_reports
 
 
 def compare(payloads, reports, frames):

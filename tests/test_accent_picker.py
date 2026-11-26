@@ -16,8 +16,8 @@ os.environ['QT_QUICK_BACKEND']='software'
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtCore import QObject,QPoint,QPointF,Qt,QTimer,QMetaObject
 from PySide6.QtTest import QTest
-from fx240.gui import create_engine,dispose_engine
-from fx240.session import Settings
+from fx360.gui import create_engine,dispose_engine
+from fx360.session import Settings
 app=QGuiApplication([])
 engine,bridge=create_engine(app,Settings(),provider=lambda:[])
 bridge.start({},False)

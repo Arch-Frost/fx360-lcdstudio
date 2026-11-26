@@ -1,8 +1,10 @@
-![FX240 LCD STUDIO](docs/assets/banners/b-stacked.png)
+![FX360 LCD STUDIO](docs/assets/banners/b-stacked.png)
 
-An experimental native Linux application for the **ID-COOLING FX240 LCD**, built with Python, PySide6, and QML. Show CPU/GPU telemetry and customize the display without the manufacturer's Windows software.
+An experimental native Linux application for the **ID-COOLING FX360 LCD**, built with Python, PySide6, and QML. Show CPU/GPU telemetry and customize the display without the manufacturer's Windows software.
 
-**Tested on Arch Linux x86_64 only, with one FX240.** This unofficial project controls the LCD, not the pump, fans, or RGB. Other distributions, hardware revisions, and clean-machine installation remain unverified.
+This is a fork of [FX240 LCD STUDIO](https://github.com/sebitaandrut/fx240-lcdstudio) by sebitaandrut, renamed for the FX360 LCD. The FX360 LCD and FX240 LCD share the same pump-head display: a 240 × 240 panel behind USB HID `2000:3000` with the same 1024-byte output report. The coolers differ only in radiator size and fan count, which this software never touches.
+
+**Upstream testing: Arch Linux x86_64 only, with one FX240.** FX360 support in this fork rests on a matching USB identity and HID report descriptor; FX360 hardware results are not yet recorded in the validation documents. This unofficial project controls the LCD, not the pump, fans, or RGB. Other distributions, hardware revisions, and clean-machine installation remain unverified.
 
 ## Features
 
@@ -17,7 +19,7 @@ Sensor support depends on Linux drivers; unavailable readings show `N/A`. Propri
 
 ## Safety and security
 
-This reverse-engineered hardware support is **experimental**. No independent security audit or hardware-safety certification has been completed; passing tests does not guarantee freedom from vulnerabilities or safe behavior on another device revision. Use only the intended FX240 LCD. Matching USB IDs alone do not establish compatibility.
+This reverse-engineered hardware support is **experimental**. No independent security audit or hardware-safety certification has been completed; passing tests does not guarantee freedom from vulnerabilities or safe behavior on another device revision. Use only the intended FX360 LCD. Matching USB IDs alone do not establish compatibility.
 
 The implemented device commands upload LCD images; there are no pump, fan, RGB, voltage, clock-control, or firmware-flashing features. Sensors are read-only. The sender restricts access to `/dev/hidrawN`, checks USB identity, and takes a cooperative lock. Run the app as a normal user with access only to the correct LCD interface. Treat telemetry as informational, use trusted media/fonts, and keep dependencies updated. See the [security policy and private reporting](SECURITY.md), [validation limits](docs/validation.md), and [privacy review](docs/privacy-review.md).
 
@@ -28,10 +30,10 @@ With Python 3.11+ and the native Qt libraries available, run from the source dir
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install '.[desktop]'
-.venv/bin/fx240 gui
+.venv/bin/fx360 gui
 ```
 
-The GUI starts preview and physical output automatically when one matching LCD is accessible. Close other senders first. **Stop display** leaves a recreated standby image while the preview continues. For a pacman-managed Arch installation, use the [PKGBUILD instructions](docs/building.md#install-with-pacman-using-pkgbuild). The same guide covers native dependencies, USB permissions, and manual executable builds.
+The GUI starts preview and physical output automatically when one matching LCD is accessible. Close other senders first, including SignalRGB or OpenRGB if they drive the LCD: Studio's device lock only coordinates Studio instances. **Stop display** leaves a recreated standby image while the preview continues. For a pacman-managed Arch installation, use the [PKGBUILD instructions](docs/building.md#install-with-pacman-using-pkgbuild). The same guide covers native dependencies, USB permissions, and manual executable builds.
 
 ## Latest version · 0.3.0rc3
 

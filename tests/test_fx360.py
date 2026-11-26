@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from PIL import Image
-from fx240 import protocol, transport, media, telemetry, player, cli, dashboard
+from fx360 import protocol, transport, media, telemetry, player, cli, dashboard
 
 
 class ProtocolTests(unittest.TestCase):

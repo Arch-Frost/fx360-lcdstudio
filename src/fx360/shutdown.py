@@ -47,7 +47,7 @@ class ShutdownMonitor(QObject):
         if not self.available or not self.manager.isValid():
             self.status('Shutdown standby: logind unavailable; desktop/signal cleanup is best effort')
             return
-        reply=self.manager.call('Inhibit','shutdown','FX240 LCD STUDIO','Send LCD standby frame','delay')
+        reply=self.manager.call('Inhibit','shutdown','FX360 LCD STUDIO','Send LCD standby frame','delay')
         args=reply.arguments()
         if args and isinstance(args[0],QDBusUnixFileDescriptor) and args[0].isValid():
             self.fd=os.dup(args[0].fileDescriptor())

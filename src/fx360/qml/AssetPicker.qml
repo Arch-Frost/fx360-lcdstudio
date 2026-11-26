@@ -2,7 +2,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import Fx240 1.0
+import Fx360 1.0
 
 Dialog {
     id: picker

@@ -16,9 +16,9 @@ os.environ.setdefault('QT_QPA_PLATFORM','offscreen')
 os.environ.setdefault('QT_QUICK_BACKEND','software')
 from PySide6.QtCore import QTimer
 from PySide6.QtGui import QGuiApplication
-from fx240.gui import create_engine,dispose_engine
-from fx240.session import Settings
-from fx240.telemetry import Metric
+from fx360.gui import create_engine,dispose_engine
+from fx360.session import Settings
+from fx360.telemetry import Metric
 
 
 def main():

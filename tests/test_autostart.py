@@ -7,13 +7,13 @@ import shutil
 import tempfile
 import unittest
 
-from fx240.autostart import Autostart, exec_argument
+from fx360.autostart import Autostart, exec_argument
 
 
 class AutostartTests(unittest.TestCase):
     def test_entry_is_atomic_private_valid_and_removable(self):
         with tempfile.TemporaryDirectory() as directory:
-            startup=Autostart(directory,(sys.executable,'-m','fx240','gui','--start-minimized'))
+            startup=Autostart(directory,(sys.executable,'-m','fx360','gui','--start-minimized'))
             self.assertFalse(startup.enabled)
             startup.set_enabled(True)
             self.assertTrue(startup.enabled)
@@ -58,12 +58,12 @@ from pathlib import Path
 import sys,tempfile
 from PySide6.QtWidgets import QApplication
 from PySide6.QtCore import QObject
-from fx240.autostart import Autostart
-from fx240.gui import create_engine,dispose_engine
-from fx240.session import Settings
+from fx360.autostart import Autostart
+from fx360.gui import create_engine,dispose_engine
+from fx360.session import Settings
 app=QApplication([])
 with tempfile.TemporaryDirectory() as home:
-    manager=Autostart(home,(sys.executable,'-m','fx240','gui','--start-minimized'))
+    manager=Autostart(home,(sys.executable,'-m','fx360','gui','--start-minimized'))
     engine,bridge=create_engine(app,Settings(),autostart=manager,start_minimized=True)
     window=engine.rootObjects()[0]
     assert not window.isVisible()

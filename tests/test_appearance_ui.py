@@ -15,10 +15,10 @@ from unittest.mock import patch
 from PySide6.QtWidgets import QApplication
 from PySide6.QtCore import QObject,QPointF,Qt,QMetaObject,Q_ARG
 from PySide6.QtTest import QTest
-from fx240.gui import create_engine,dispose_engine
-from fx240.session import Settings
+from fx360.gui import create_engine,dispose_engine
+from fx360.session import Settings
 app=QApplication([])
-with patch('fx240.gui.find_devices',return_value=[]):
+with patch('fx360.gui.find_devices',return_value=[]):
     engine,bridge=create_engine(app,Settings())
 window=engine.rootObjects()[0]
 assert window.minimumWidth()==1200
@@ -42,7 +42,7 @@ for theme in (0,1):
     assert len(app.topLevelWindows())==count
     assert bridge.session is None
     picker.setProperty('currentIndex',0)
-from fx240.typography import resolve_font
+from fx360.typography import resolve_font
 model=bridge.workspace.model
 model.select(1)
 model.updateSelected({'weight':500})

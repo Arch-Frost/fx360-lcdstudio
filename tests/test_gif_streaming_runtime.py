@@ -7,12 +7,12 @@ import time
 import unittest
 from PIL import Image
 from experiments.gif_buffering import generate
-from fx240.background import Background
-from fx240.media import canvas
-from fx240.scene import SceneRenderer,layer,scene_json
-from fx240.session import Settings,Session
-from fx240.preferences import Preferences
-from fx240 import gifstream
+from fx360.background import Background
+from fx360.media import canvas
+from fx360.scene import SceneRenderer,layer,scene_json
+from fx360.session import Settings,Session
+from fx360.preferences import Preferences
+from fx360 import gifstream
 
 
 class GifStreamingTests(unittest.TestCase):
@@ -139,12 +139,12 @@ class GifStreamingTests(unittest.TestCase):
     def test_streaming_budgets_and_metadata_remain_bounded(self):
         from unittest.mock import patch
         import io
-        from fx240.media import encode
+        from fx360.media import encode
         with tempfile.TemporaryDirectory() as folder:
             path=Path(folder)/'synthetic.gif';generate(path,121)
             payload=path.read_bytes()
             for name,value in (('MAX_FRAMES',120),('MAX_PIXELS',1),('MAX_WORK',1)):
-                with patch('fx240.gifstream.'+name,value):
+                with patch('fx360.gifstream.'+name,value):
                     with self.assertRaises(ValueError):gifstream.inspect_gif(payload)
             background=Background(path)
             try:

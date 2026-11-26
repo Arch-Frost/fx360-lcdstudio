@@ -15,7 +15,11 @@ This unofficial profile was reconstructed from the existing FX240 HID prototype 
 
 The padded message is split into 1024-byte payloads. Each Linux `os.write` receives `00 + payload` (1025 bytes). The leading byte follows hidraw's report-number convention and is excluded from the DRA length. See the [kernel hidraw documentation](https://docs.kernel.org/hid/hidraw.html); the convention alone does not establish this device's complete descriptor.
 
-Before opening a device, the sender rejects paths other than `/dev/hidrawN`. It then verifies USB bus 3, VID `0x2000`, and PID `0x3000` using `HIDIOCGRAWINFO`, rejects regular files/symlinks, and takes a cooperative lock. Matching IDs do not establish compatibility with every interface or revision. The default rotation is 180 degrees and remains configurable.
+Before opening a device, the sender rejects paths other than `/dev/hidrawN`. It then verifies HID bus type 3 (USB), VID `0x2000`, and PID `0x3000` using `HIDIOCGRAWINFO`, rejects regular files/symlinks, and takes a cooperative lock. Matching IDs do not establish compatibility with every interface or revision. The default rotation is 180 degrees and remains configurable.
+
+## FX360 LCD interface
+
+On one FX360 LCD under Arch Linux, the display enumerates as `2000:3000` ("HOTSPOTEKUSB HID DEMO", `bcdDevice` 0.02, bus-powered, 450 mA) with a single HID interface bound to `hid-generic`. It has an interrupt OUT endpoint of 1024 bytes and an interrupt IN endpoint of 512 bytes. Its 54-byte report descriptor declares a vendor-defined page (`0xFFA0`) without report IDs: a 512-byte input report and a 1024-byte output report. That matches the framing above, including the leading zero report-number byte per write. This is a descriptor comparison, not a capture of the official application or a physical display trial.
 
 ## Verification and limits
 
@@ -25,7 +29,7 @@ An older capture had a one-byte-short final payload and an inconsistent JPEG bou
 
 The meaning of `B1`, full descriptor semantics, initial device-state requirements, buffering, acknowledgements, refresh synchronization, size/rate limits, and firmware commands remain unknown. Host-call acceptance and USB completion do not prove optical presentation or absence of panel losses. Full PC shutdown was tested without verifying removal of USB standby power, so independence from earlier vendor initialization is not established.
 
-Use `examples/compare_usb_capture.py` for controlled payload comparisons and `tests/test_fx240.py` for framing regressions. Keep captures private and inspect only the intended LCD traffic. Never treat a small diagnostic code region as proof of a complete tear-free LCD frame.
+Use `examples/compare_usb_capture.py` for controlled payload comparisons and `tests/test_fx360.py` for framing regressions. Keep captures private and inspect only the intended LCD traffic. Never treat a small diagnostic code region as proof of a complete tear-free LCD frame.
 
 ## Additional official-session observations (unreleased)
 

@@ -36,7 +36,7 @@ def render(metrics, keys=None):
     image = Image.new("RGB", (240, 240), "black")
     draw = ImageDraw.Draw(image)
     draw.ellipse((3, 3, 236, 236), fill=(12, 18, 28))
-    centered_text(draw, "FX240 LINUX", 30, 13, (80, 220, 205))
+    centered_text(draw, "FX360 LINUX", 30, 13, (80, 220, 205))
     if keys:
         lookup = {m.key: m for m in metrics}
         selected = [(k, lookup.get(k)) for k in keys]

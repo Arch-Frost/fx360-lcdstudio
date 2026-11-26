@@ -4,7 +4,7 @@ from pathlib import Path
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QGuiApplication,QIcon
 
-APP_NAME = 'FX240 LCD STUDIO'
+APP_NAME = 'FX360 LCD STUDIO'
 
 
 def application_icon(scheme=None):

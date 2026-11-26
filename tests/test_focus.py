@@ -2,9 +2,9 @@
 import io
 import unittest
 from unittest.mock import Mock, patch
-from fx240 import cli
-from fx240.focus import Focus, readings, frequency, SCALE, comet_segments, draw_active_arc
-from fx240.telemetry import Metric
+from fx360 import cli
+from fx360.focus import Focus, readings, frequency, SCALE, comet_segments, draw_active_arc
+from fx360.telemetry import Metric
 
 
 def sample(cpu=43):
@@ -35,7 +35,7 @@ class FocusTests(unittest.TestCase):
             self.assertAlmostEqual(new.comet_time(1.5)-new.comet_time(1.25),.25*speed)
 
     def test_accent_colors_and_rainbow_keep_numeric_readings(self):
-        from fx240.focus import accent_rgb
+        from fx360.focus import accent_rgb
         self.assertEqual(accent_rgb('#68B5ff'),(104,181,255))
         plain=Focus(provider=sample,accent='#68b5ff')
         rainbow=Focus(provider=sample,accent='#68b5ff',comet_style='rainbow')
@@ -51,7 +51,7 @@ class FocusTests(unittest.TestCase):
 
     def test_rainbow_highlight_uses_shared_rounded_mask(self):
         from PIL import Image,ImageChops
-        from fx240.focus import active_arc_mask
+        from fx360.focus import active_arc_mask
         for progress in (.01,.5,1):
             outside=ImageChops.invert(active_arc_mask((480,480),progress))
             for time in (.1,.8,1.5,2.8):
@@ -60,7 +60,7 @@ class FocusTests(unittest.TestCase):
                 self.assertIsNone(ImageChops.multiply(image.convert('L'),outside).getbbox())
 
     def test_fahrenheit_conversion_preserves_raw_values_and_arc(self):
-        from fx240.focus import temperature
+        from fx360.focus import temperature
         self.assertEqual(temperature(0,1,'F'),'32.0')
         self.assertEqual(temperature(100,1,'F'),'212.0')
         self.assertEqual(temperature(-40,1,'F'),'-40.0')
@@ -126,7 +126,7 @@ class FocusTests(unittest.TestCase):
         with self.assertRaises(ValueError): Focus(arc_range=(0,float('nan')))
 
     def test_font_fallback_and_explicit_missing_font(self):
-        with patch('fx240.focus.Path.is_file',return_value=False):
+        with patch('fx360.focus.Path.is_file',return_value=False):
             theme=Focus(provider=lambda:[])
             self.assertIsNone(theme.font_path)
             self.assertEqual(theme(0)[0].size,(240,240))
@@ -167,12 +167,12 @@ class FocusTests(unittest.TestCase):
             self.assertAlmostEqual((number[0]+degree[2])/(2*SCALE),120,delta=.5)
 
     def test_variable_font_weight_and_optical_size(self):
-        from fx240.focus import font
+        from fx360.focus import font
         face=Mock()
         face.get_variation_axes.return_value=[
             {'name':b'Optical size','minimum':14,'default':14,'maximum':32},
             {'name':b'Weight','minimum':100,'default':400,'maximum':900}]
-        with patch('fx240.typography.load_font',return_value=face),patch('fx240.typography.regular_identity',return_value=(0,0,0,0,0)):
+        with patch('fx360.typography.load_font',return_value=face),patch('fx360.typography.regular_identity',return_value=(0,0,0,0,0)):
             font('synthetic-variable-font',72,350)
         face.set_variation_by_axes.assert_called_once_with([32,350])
         font.cache_clear()
@@ -199,7 +199,7 @@ class FocusTests(unittest.TestCase):
 
     def test_highlight_cannot_paint_outside_active_arc(self):
         from PIL import Image, ImageDraw, ImageChops
-        from fx240.focus import active_arc_mask
+        from fx360.focus import active_arc_mask
         mask=active_arc_mask((480,480),.5)
         outside=ImageChops.invert(mask)
         for time in (.1,.8,1.5,2.8):
@@ -208,7 +208,7 @@ class FocusTests(unittest.TestCase):
             self.assertIsNone(ImageChops.multiply(image.convert('L'),outside).getbbox())
 
     def test_round_caps_follow_the_inward_stroke_centerline(self):
-        from fx240.focus import round_arc,arc_point,ARC_BOX,ARC_WIDTH
+        from fx360.focus import round_arc,arc_point,ARC_BOX,ARC_WIDTH
         import math
         draw=Mock()
         round_arc(draw,135,243,'white')
@@ -231,7 +231,7 @@ class FocusTests(unittest.TestCase):
 
     def test_approved_outfit_font_is_available_by_default(self):
         from pathlib import Path
-        from fx240.focus import resolve_font
+        from fx360.focus import resolve_font
         path=Path(resolve_font())
         self.assertEqual(path.name,'Outfit.ttf')
         self.assertTrue((path.parent/'OFL.txt').is_file())
@@ -242,7 +242,7 @@ class FocusTests(unittest.TestCase):
             self.assertIsInstance(theme,Focus)
             self.assertEqual(theme.fps,5)
             return []
-        with patch.object(cli,'play',side_effect=play),patch('sys.stdout',new_callable=io.StringIO),patch('fx240.transport.os.open') as opened:
+        with patch.object(cli,'play',side_effect=play),patch('sys.stdout',new_callable=io.StringIO),patch('fx360.transport.os.open') as opened:
             cli.main(['focus','--duration','.1'])
             opened.assert_not_called()
 

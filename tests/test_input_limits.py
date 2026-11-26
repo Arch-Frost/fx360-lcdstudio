@@ -6,9 +6,9 @@ import tempfile
 import unittest
 from unittest.mock import Mock, patch
 from PIL import Image
-from fx240 import media
-from fx240.preferences import Preferences, MAX_PREFERENCE_BYTES
-from fx240.session import Settings
+from fx360 import media
+from fx360.preferences import Preferences, MAX_PREFERENCE_BYTES
+from fx360.session import Settings
 
 
 class InputLimitTests(unittest.TestCase):

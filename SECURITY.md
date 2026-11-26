@@ -1,10 +1,10 @@
 # Security policy
 
-FX240 LCD STUDIO is experimental. Automated scans and hardware observations are not an independent security audit or a hardware-safety certification. Use the latest reviewed source; historical frozen executables retain their bundled dependencies until rebuilt.
+FX360 LCD STUDIO is experimental. Automated scans and hardware observations are not an independent security audit or a hardware-safety certification. Use the latest reviewed source; historical frozen executables retain their bundled dependencies until rebuilt.
 
 ## Report privately
 
-Use [GitHub private vulnerability reporting](https://github.com/sebitaandrut/fx240-lcdstudio/security/advisories/new). Please include the affected commit/package version, impact, and a minimal reproducible example, preferably with synthetic input and a simulated transport. Do not post exploit details or private captures in a public issue. Volunteer response times are not guaranteed.
+Use [GitHub private vulnerability reporting](https://github.com/Arch-Frost/fx360-lcdstudio/security/advisories/new). Please include the affected commit/package version, impact, and a minimal reproducible example, preferably with synthetic input and a simulated transport. Do not post exploit details or private captures in a public issue. Volunteer response times are not guaranteed.
 
 Remove credentials, personal media, home paths, host/device identifiers, and unrelated USB traffic before sharing diagnostics. Ask before including an unredacted configuration or recording. For ordinary bugs, use the public issue tracker with sanitized information.
 

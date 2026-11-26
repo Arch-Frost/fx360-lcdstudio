@@ -16,10 +16,10 @@ os.environ['QT_QPA_PLATFORM']='offscreen'
 os.environ['QT_QUICK_BACKEND']='software'
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtCore import QObject,QTimer
-from fx240.gui import create_engine,dispose_engine
-from fx240.preferences import Preferences
-from fx240.session import Settings
-from fx240.telemetry import Metric
+from fx360.gui import create_engine,dispose_engine
+from fx360.preferences import Preferences
+from fx360.session import Settings
+from fx360.telemetry import Metric
 app=QGuiApplication([])
 folder=tempfile.TemporaryDirectory()
 store=Preferences(Path(folder.name)/'settings.json')
@@ -39,7 +39,7 @@ def change():
         bridge.applySettings({'cometStyle':'rainbow','temperatureUnit':'F',
                               'cometSpeed':2.0,'weight':500,'accent':'#ac8aff'})
         assert bridge.language=='es'
-        assert window.title()=='FX240 LCD STUDIO'
+        assert window.title()=='FX360 LCD STUDIO'
         bridge.setUiTheme('light')
         assert window.property('lightTheme')
         assert not window.findChild(QObject,'advancedSettings').property('visible')

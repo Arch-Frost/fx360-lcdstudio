@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=FX360 LCD STUDIO
+Comment=Customize the FX360 LCD and display CPU/GPU telemetry
+Comment[es]=Personaliza el LCD FX360 y muestra datos de CPU y GPU
+Exec=fx360-lcd-studio gui
+TryExec=fx360-lcd-studio
+Icon=org.fx360lcdstudio
+Terminal=false
+Categories=System;Monitor;
+StartupNotify=true

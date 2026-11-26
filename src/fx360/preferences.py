@@ -15,7 +15,7 @@ MAX_PREFERENCE_BYTES = 64 * 1024
 class Preferences:
     def __init__(self,path=None):
         base=config_home()
-        self.path=Path(path) if path else Path(base)/'fx240-linux/settings.json'
+        self.path=Path(path) if path else Path(base)/'fx360-linux/settings.json'
         self.warning=''
         self.issues=[]
         self.load_error=''

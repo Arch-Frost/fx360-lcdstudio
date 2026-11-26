@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — FX360 fork
+
+- Rename the project for the ID-COOLING FX360 LCD: application name, Python module and CLI (`fx360`), pacman package (`fx360-lcd-studio-git`), executable, desktop entry, icon, and configuration/state directories (`fx360-linux`).
+- Point the PKGBUILD, documentation, and security contact at the fork.
+- No device protocol, USB identity, or output-default changes. Historical entries below describe upstream FX240 testing.
+
 ## 0.3.0rc3 — release candidate
 
 - Apply typefaces, compatible static styles, and variable font weights to selected text and reading layers in one edit.

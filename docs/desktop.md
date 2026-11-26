@@ -1,6 +1,6 @@
-# Using FX240 LCD STUDIO
+# Using FX360 LCD STUDIO
 
-Install `.[desktop]` and run `fx240 gui`, or open your locally built executable. See [building](building.md) for dependencies and packaging. Qt is optional for CLI media playback; the GUI uses PySide6 and QML.
+Install `.[desktop]` and run `fx360 gui`, or open your locally built executable. See [building](building.md) for dependencies and packaging. Qt is optional for CLI media playback; the GUI uses PySide6 and QML.
 
 ## Display and live settings
 
@@ -24,7 +24,7 @@ Fahrenheit is converted from the original Celsius sample before rounding. Raw di
 
 ## Preferences and language
 
-English/Spanish and dark/light appearance switch live. Render and interface settings persist in `$XDG_CONFIG_HOME/fx240-linux/settings.json`, defaulting to `~/.config/fx240-linux/settings.json`. Writes are validated, debounced, atomic, and private to the user. Corrupt fields fall back with an explanatory notice. A custom font path remains in this local file.
+English/Spanish and dark/light appearance switch live. Render and interface settings persist in `$XDG_CONFIG_HOME/fx360-linux/settings.json`, defaulting to `~/.config/fx360-linux/settings.json`. Writes are validated, debounced, atomic, and private to the user. Corrupt fields fall back with an explanatory notice. A custom font path remains in this local file.
 
 The selected device path, sensor samples, and sending/paused state are not saved. Explicit CLI options override the corresponding saved GUI fields. Named compositions are available in the editor described below.
 
@@ -41,19 +41,19 @@ Standby is artwork recreated in code, not a recovered vendor bitmap or firmware 
 CLI modes simulate by default; these examples do not send to USB:
 
 ```bash
-fx240 sensors
-fx240 focus --duration 2 --preview /tmp/fx240-focus.png
-fx240 image /path/to/image.png --duration 2
-fx240 gif /path/to/animation.gif --duration 10
+fx360 sensors
+fx360 focus --duration 2 --preview /tmp/fx360-focus.png
+fx360 image /path/to/image.png --duration 2
+fx360 gif /path/to/animation.gif --duration 10
 ```
 
 For physical output, identify the LCD's `/dev/hidrawN`, configure local access, and explicitly add `--device /dev/hidrawN --send`. The number can change after reconnection. For example:
 
 ```bash
-fx240 gif /path/to/animation.gif --overlay --device /dev/hidrawN --send --duration 10
+fx360 gif /path/to/animation.gif --overlay --device /dev/hidrawN --send --duration 10
 ```
 
-Use `fx240 --help` for orientation, timing, encoding, font, and sensor options. CLI defaults are independent of saved GUI preferences. No administrator privileges are needed for simulation; do not run the GUI as root to bypass USB access errors.
+Use `fx360 --help` for orientation, timing, encoding, font, and sensor options. CLI defaults are independent of saved GUI preferences. No administrator privileges are needed for simulation; do not run the GUI as root to bypass USB access errors.
 
 CLI media input is limited to regular files up to 64 MiB, source frames up to 16 megapixels, and at most 1,000 frames. Invalid/truncated media is rejected rather than treated as a successful playback. Saved preferences are limited to 64 KiB; malformed or overly nested data falls back to defaults with a notice. These bounds reduce resource exposure but do not sandbox native decoders.
 
@@ -72,7 +72,7 @@ Animation, dimming, and selected font/background paths are saved in the private 
 Synthetic examples can be generated without USB or sensors:
 
 ```bash
-PYTHONPATH=src .venv-build/bin/python examples/generate_composition_previews.py --output-dir /tmp/fx240-synthetic-previews
+PYTHONPATH=src .venv-build/bin/python examples/generate_composition_previews.py --output-dir /tmp/fx360-synthetic-previews
 ```
 
 
@@ -166,7 +166,7 @@ Stop interrupts an alignment wait and discards the prepared frame; pause/sleep a
 
 In the **composition editor**, use **LCD brightness** above the canvas to adjust the whole panel from **0% to 100%**. The selected level is stored in the design and takes effect when it is shown on the LCD. Use **Visualize on LCD** to try the adjustment before saving. Returning from a trial restores the previous design and its brightness. Studio sends the level between complete frames and reapplies it when reopening the LCD with that design. The desktop preview keeps the original image colors. Standby uses the current device brightness.
 
-Designs without a saved brightness leave the device level alone at startup. After using a design that sets brightness, switching to a design without a saved level restores 100% on the same output device during that session. The available values are device levels, with no luminance calibration. At 0%, the tested FX240 dimmed and kept its content visible. See [display brightness](protocol.md#display-brightness).
+Designs without a saved brightness leave the device level alone at startup. After using a design that sets brightness, switching to a design without a saved level restores 100% on the same output device during that session. The available values are device levels, with no luminance calibration. At 0%, the tested FX360 dimmed and kept its content visible. See [display brightness](protocol.md#display-brightness).
 
 ## Advanced output timing
 

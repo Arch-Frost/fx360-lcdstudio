@@ -7,10 +7,10 @@ import tempfile
 
 from PIL import Image, ImageChops, ImageDraw
 
-from fx240.session import Session, Settings
-from fx240.preset_scenes import builtin_scene
-from fx240.scene import SceneRenderer, effect_layer, parse_scene, scene_json
-from fx240.telemetry import Metric
+from fx360.session import Session, Settings
+from fx360.preset_scenes import builtin_scene
+from fx360.scene import SceneRenderer, effect_layer, parse_scene, scene_json
+from fx360.telemetry import Metric
 
 
 class PresetTests(unittest.TestCase):

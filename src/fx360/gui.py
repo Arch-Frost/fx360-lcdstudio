@@ -412,7 +412,7 @@ class Bridge(QObject):
         self._font_busy=True
         self._font_notice='Discovering local fonts…'
         self.fontsChanged.emit()
-        threading.Thread(target=self._discoverFonts,name='fx240-fonts',daemon=True).start()
+        threading.Thread(target=self._discoverFonts,name='fx360-fonts',daemon=True).start()
 
     def _discoverFonts(self):
         from .systemfonts import catalog
@@ -635,7 +635,7 @@ class Bridge(QObject):
 def create_engine(app, settings, provider=None, preferences=None, application=None, session_factory=Session, autostart=None, start_minimized=False, standby_guard=None):
     app.setApplicationName(APP_NAME)
     app.setApplicationDisplayName(APP_NAME)
-    app.setDesktopFileName('org.fx240lcdstudio')
+    app.setDesktopFileName('org.fx360lcdstudio')
     app.setWindowIcon(application_icon())
     QQuickStyle.setStyle("Basic")
     from .filebrowser import register_qml_type
@@ -675,7 +675,7 @@ def desktop_storage(custom_home=None):
         custom_home=Path(custom_home)
         if not custom_home.is_absolute() or len(str(custom_home))>4096 or any(ord(c)<32 for c in str(custom_home)):
             raise ValueError('Configuration directory must be an absolute path without control characters')
-    preferences=Preferences(custom_home/'fx240-linux/settings.json' if custom_home else None)
+    preferences=Preferences(custom_home/'fx360-linux/settings.json' if custom_home else None)
     startup=Autostart(config_home=custom_home)
     if custom_home:
         startup=Autostart(config_home=custom_home,command=(*startup.command,'--config-home',str(custom_home)))
@@ -685,7 +685,7 @@ def desktop_storage(custom_home=None):
 def launch(args,standby_guard=None,trace=None):
     from PySide6.QtWidgets import QApplication
     from .tray import TrayController
-    app = QApplication.instance() or QApplication(['fx240'])
+    app = QApplication.instance() or QApplication(['fx360'])
     app.setQuitOnLastWindowClosed(False)
     app.setApplicationName(APP_NAME)
     preferences,startup=desktop_storage(getattr(args,'config_home',None))

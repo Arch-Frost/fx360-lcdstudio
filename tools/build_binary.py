@@ -19,13 +19,13 @@ def main():
     env=os.environ.copy()
     env['PYINSTALLER_CONFIG_DIR']=str(root/'build/pyinstaller-cache')
     command=[sys.executable,'-m','PyInstaller','--noconfirm','--clean',
-             '--onedir' if args.onedir else '--onefile','--name','fx240-lcd-studio',
+             '--onedir' if args.onedir else '--onefile','--name','fx360-lcd-studio',
              '--distpath',str(args.output_dir.resolve() if args.output_dir else root/'dist'),'--workpath',str(root/'build/pyinstaller'),
              '--specpath',str(root/'build'),'--paths',str(root/'src'),
-             '--add-data',str(root/'src/fx240/qml')+':fx240/qml',
-             '--add-data',str(root/'src/fx240/assets')+':fx240/assets',
-             '--add-data',str(root/'LICENSE')+':fx240/legal',
-             '--add-data',str(root/'NOTICE.md')+':fx240/legal',
+             '--add-data',str(root/'src/fx360/qml')+':fx360/qml',
+             '--add-data',str(root/'src/fx360/assets')+':fx360/assets',
+             '--add-data',str(root/'LICENSE')+':fx360/legal',
+             '--add-data',str(root/'NOTICE.md')+':fx360/legal',
              str(root/'packaging/entrypoint.py')]
     subprocess.run(command,cwd=root,env=env,check=True)
     names=('Pillow','PySide6-Essentials','shiboken6','PyInstaller','pyinstaller-hooks-contrib','altgraph','packaging','setuptools')

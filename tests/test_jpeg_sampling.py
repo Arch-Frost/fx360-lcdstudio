@@ -6,10 +6,10 @@ from pathlib import Path
 import tempfile
 import unittest
 from PIL import Image,ImageDraw,JpegImagePlugin
-from fx240.media import encode
-from fx240.preferences import Preferences
-from fx240.protocol import build_reports
-from fx240.session import Session,Settings
+from fx360.media import encode
+from fx360.preferences import Preferences
+from fx360.protocol import build_reports
+from fx360.session import Session,Settings
 
 
 class JpegSamplingTests(unittest.TestCase):
@@ -67,7 +67,7 @@ class JpegSamplingTests(unittest.TestCase):
 
     def test_experimental_cli_flag_is_rejected_outside_gui(self):
         from contextlib import redirect_stderr
-        from fx240.cli import main
+        from fx360.cli import main
         with redirect_stderr(io.StringIO()),self.assertRaises(SystemExit) as raised:
             main(['sensors','--experimental-jpeg-420'])
         self.assertEqual(raised.exception.code,2)

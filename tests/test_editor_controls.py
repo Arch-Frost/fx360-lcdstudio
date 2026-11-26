@@ -11,11 +11,11 @@ import tempfile
 import unittest
 from unittest.mock import Mock,patch
 from PIL import Image
-from fx240.scene import parse_scene,scene_json,default_scene,layer,SceneRenderer
-from fx240.profiles import ProfileStore
-from fx240.session import Settings,Session
-from fx240.telemetry import Metric
-from fx240.media import encode
+from fx360.scene import parse_scene,scene_json,default_scene,layer,SceneRenderer
+from fx360.profiles import ProfileStore
+from fx360.session import Settings,Session
+from fx360.telemetry import Metric
+from fx360.media import encode
 
 
 def metrics():return [Metric('ct','CPU synthetic',45.25,'C','synthetic')]
@@ -34,7 +34,7 @@ class SceneControlTests(unittest.TestCase):
         for unit in (False,[],{},'kelvin','https://example.invalid'):
             with self.subTest(unit=unit),self.assertRaises(ValueError):
                 parse_scene(scene_json({'version':1,'temperature_unit':unit,'layers':[]}))
-        with patch('fx240.localfiles.os.open') as opened:
+        with patch('fx360.localfiles.os.open') as opened:
             result=parse_scene(scene_json({'version':1,'temperature_unit':'F','layers':[layer('a','text',rotation=359)]}))
             self.assertEqual(result['temperature_unit'],'F');opened.assert_not_called()
 
@@ -72,7 +72,7 @@ class SceneControlTests(unittest.TestCase):
 
     def test_rotated_long_gif_keeps_streaming_and_closes_its_decoder(self):
         import time
-        from fx240 import gifstream
+        from fx360 import gifstream
         with tempfile.TemporaryDirectory() as folder:
             path=Path(folder)/'synthetic.gif';frames=[]
             for index in range(121):
@@ -130,7 +130,7 @@ class SceneControlTests(unittest.TestCase):
 @unittest.skipUnless(importlib.util.find_spec('PySide6'),'Optional Qt dependency missing')
 class EditorControlTests(unittest.TestCase):
     def test_model_units_rotation_clear_and_undo_preserve_composition_metadata(self):
-        from fx240.editor import EditorModel
+        from fx360.editor import EditorModel
         model=EditorModel();model.setTemperatureUnit('F');model.select(1)
         model.updateSelected({'rotation':90.0});self.assertEqual(model.selected['rotation'],90)
         baseline=model.payload();model.add('text');model.reorder(-1);model.removeSelected()
@@ -152,11 +152,11 @@ from PySide6.QtWidgets import QApplication
 from PySide6.QtCore import QObject,QPointF,QPoint,Qt,QMetaObject
 from PySide6.QtQuick import QQuickWindow
 from PySide6.QtTest import QTest
-from fx240.gui import create_engine,dispose_engine
-from fx240.session import Settings,Session
-from fx240.preferences import Preferences
-from fx240.scene import parse_scene
-from fx240.telemetry import Metric
+from fx360.gui import create_engine,dispose_engine
+from fx360.session import Settings,Session
+from fx360.preferences import Preferences
+from fx360.scene import parse_scene
+from fx360.telemetry import Metric
 app=QApplication([])
 def wait(condition):
     deadline=time.monotonic()+4
@@ -174,7 +174,7 @@ forbid=Mock(side_effect=AssertionError('No physical USB'))
 def factory(*args,**kwargs):return Session(*args,transport_factory=forbid,**kwargs)
 with tempfile.TemporaryDirectory() as folder:
     preferences=Preferences(Path(folder)/'settings.json')
-    with patch('fx240.gui.find_devices',return_value=[]):
+    with patch('fx360.gui.find_devices',return_value=[]):
         engine,bridge=create_engine(app,Settings(),provider=lambda:[Metric('ct','CPU synthetic',45.25,'C','synthetic')],session_factory=factory,preferences=preferences)
     window=engine.rootObjects()[0];bridge.start({},False)
     wait(lambda:bridge.session.frames>0)

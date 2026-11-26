@@ -301,7 +301,7 @@ ApplicationWindow {
                 RowLayout { spacing: 10; Layout.topMargin: 10; Layout.fillWidth: true
                     Image { objectName: "brandIcon"; source: bridge.brandIconBase+(window.lightTheme ? "tray-lcd-light.svg" : "tray-lcd-dark.svg"); Layout.preferredWidth: 30; Layout.preferredHeight: 30; Layout.alignment: Qt.AlignVCenter; sourceSize.width: 60; sourceSize.height: 60; fillMode: Image.PreserveAspectFit; Accessible.ignored: true }
                     ColumnLayout { spacing: 1
-                        Label { objectName: "brandTitle"; text: "FX240"; color: window.ink; font.pixelSize: 28 }
+                        Label { objectName: "brandTitle"; text: "FX360"; color: window.ink; font.pixelSize: 28 }
                         Caption { objectName: "brandSubtitle"; text: "LCD STUDIO"; font.pixelSize: 14; font.letterSpacing: 1 }
                     }
                 }
@@ -416,7 +416,7 @@ ApplicationWindow {
                         }
                         SmallButton { objectName: "advancedToggle"; text: advancedSettings.visible ? window.tr("Hide advanced settings") : window.tr("Show advanced settings"); onClicked: advancedSettings.visible=!advancedSettings.visible }
                         GridLayout { id: advancedSettings; objectName: "advancedSettings"; visible: false; columns: 2; Layout.fillWidth: true; columnSpacing: 20; rowSpacing: 12
-                            InfoLabel { text: "LCD device"; help: "The USB device must match FX240 identity. Pause LCD output before changing it. Device paths are rediscovered at startup." }
+                            InfoLabel { text: "LCD device"; help: "The USB device must match FX360 identity. Pause LCD output before changing it. Device paths are rediscovered at startup." }
                             RowLayout { Choice { id: device; enabled: !bridge.sending; onActivated: window.queueSettings(); objectName: "deviceControl"; model: bridge.devices; Component.onCompleted: { if (bridge.initialDevice) currentIndex=find(bridge.initialDevice) } Layout.fillWidth: true } SmallButton { text: window.tr("Refresh"); onClicked: bridge.refreshDevices() } }
                             InfoLabel { text: "Frame rate"; help: "Default: 24 FPS. Range: 1–60 host FPS. Higher rates are experimental, use more resources, and do not guarantee complete LCD frames or fix tearing. GIFs keep their source timing." }
                             StudioNumber { studio: window; id: fps; onValueChanged: window.queueSettings(); objectName: "fpsControl"; from: 1; to: 60; value: bridge.initialFps; editable: true; Layout.fillWidth: true }

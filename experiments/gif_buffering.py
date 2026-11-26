@@ -12,8 +12,8 @@ import struct
 import threading
 import time
 from PIL import Image,ImageDraw,ImageFont
-from fx240.localfiles import read_regular
-from fx240.media import canvas,encode,MAX_FILE_BYTES
+from fx360.localfiles import read_regular
+from fx360.media import canvas,encode,MAX_FILE_BYTES
 
 MAX_FRAMES=2000
 MAX_PIXELS=4_000_000
@@ -59,7 +59,7 @@ class Buffered:
         self.queue=queue.Queue(maxsize=capacity);self.stop=threading.Event()
         self.ready=threading.Event();self.error=False;self.last=None;self.index=-1
         self.underruns=0;self.peak_queue=0
-        self.thread=threading.Thread(target=self._run,args=(payload,count),daemon=True,name='fx240-gif-experiment')
+        self.thread=threading.Thread(target=self._run,args=(payload,count),daemon=True,name='fx360-gif-experiment')
         self.thread.start()
         if not self.ready.wait(3) or self.error:
             self.close();raise ValueError('Experimental decoder could not prepare a frame')
@@ -123,7 +123,7 @@ def benchmark(payload,mode,seconds,fps,capacity):
     player=Eager(payload,len(durations)) if mode=='eager' else Buffered(payload,len(durations),capacity)
     ends=[];total=0
     for duration in durations:total+=duration;ends.append(total)
-    font=ImageFont.truetype(str(Path(__file__).resolve().parents[1]/'src/fx240/assets/fonts/Outfit.ttf'),36)
+    font=ImageFont.truetype(str(Path(__file__).resolve().parents[1]/'src/fx360/assets/fonts/Outfit.ttf'),36)
     startup_ms=(time.perf_counter()-startup)*1000
     costs=[];repeats=0;last=-1;deadline_misses=0;late_ticks=0
     began=time.perf_counter();cpu=time.process_time()

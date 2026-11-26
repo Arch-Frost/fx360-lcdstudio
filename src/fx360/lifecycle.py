@@ -13,7 +13,7 @@ class LifecycleTrace:
     def __init__(self,path=None):
         base=Path(os.environ.get('XDG_STATE_HOME') or Path.home()/'.local/state')
         if not base.is_absolute():base=Path.home()/'.local/state'
-        self.path=Path(path) if path is not None else base/'fx240-linux/shutdown.jsonl'
+        self.path=Path(path) if path is not None else base/'fx360-linux/shutdown.jsonl'
         self.started=time.monotonic()
 
     def emit(self,event):

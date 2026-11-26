@@ -5,8 +5,8 @@ import tempfile
 import unittest
 from unittest.mock import Mock, patch
 from PIL import Image, ImageDraw
-from fx240 import cli, dashboard, overlay
-from fx240.telemetry import Metric
+from fx360 import cli, dashboard, overlay
+from fx360.telemetry import Metric
 
 
 class OverlayTests(unittest.TestCase):

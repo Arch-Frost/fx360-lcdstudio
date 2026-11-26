@@ -6,9 +6,9 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
-from fx240.preferences import Preferences
-from fx240.session import Settings
-from fx240.i18n import translate
+from fx360.preferences import Preferences
+from fx360.session import Settings
+from fx360.i18n import translate
 
 
 class PreferenceTests(unittest.TestCase):
@@ -67,14 +67,14 @@ class PreferenceTests(unittest.TestCase):
             store=Preferences(path)
             store.save(Settings(),'en','dark')
             original=path.read_bytes()
-            with patch('fx240.preferences.os.replace',side_effect=OSError('simulated disk error')):
+            with patch('fx360.preferences.os.replace',side_effect=OSError('simulated disk error')):
                 with self.assertRaises(OSError):store.save(replace(Settings(),comet_speed=2),'es','light')
             self.assertEqual(path.read_bytes(),original)
             self.assertEqual(list(Path(temp).iterdir()),[path])
 
     def test_xdg_location_and_translations_preserve_unknown_sensor_identity(self):
         with tempfile.TemporaryDirectory() as temp,patch.dict(os.environ,{'XDG_CONFIG_HOME':temp}):
-            self.assertEqual(Preferences().path,Path(temp)/'fx240-linux/settings.json')
+            self.assertEqual(Preferences().path,Path(temp)/'fx360-linux/settings.json')
         self.assertEqual(translate('Settings','es'),'Ajustes')
         self.assertEqual(translate('CPU k10temp Tctl','es'),'CPU k10temp Tctl')
         self.assertEqual(translate('Settings','en'),'Settings')

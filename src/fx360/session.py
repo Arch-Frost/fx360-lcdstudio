@@ -160,7 +160,7 @@ class Session:
     def start(self):
         if self.thread is not None:
             raise RuntimeError('A session cannot be started twice')
-        self.thread = threading.Thread(target=self.run, name='fx240-display', daemon=True)
+        self.thread = threading.Thread(target=self.run, name='fx360-display', daemon=True)
         self.thread.start()
 
     def stop(self):

@@ -12,7 +12,7 @@ import unittest
 class SelfTestChecks(unittest.TestCase):
     def test_optimized_python_still_rejects_broken_ui(self):
         script = '''
-from fx240 import gui, selftest
+from fx360 import gui, selftest
 original = gui.create_engine
 def broken_title(*args, **kwargs):
     engine, bridge = original(*args, **kwargs)
@@ -33,7 +33,7 @@ raise SystemExit(selftest.run())
     def test_default_and_legacy_commands_check_long_gif_without_hid(self):
         for options in ([],['--experimental-gif-buffering']):
             with self.subTest(options=options):
-                result=subprocess.run([sys.executable,'-m','fx240','self-test',*options],
+                result=subprocess.run([sys.executable,'-m','fx360','self-test',*options],
                                       capture_output=True,text=True,timeout=12,
                                       env={**os.environ,'QT_QPA_PLATFORM':'offscreen','QT_QUICK_BACKEND':'software'})
                 self.assertEqual(result.returncode,0,result.stdout+result.stderr)

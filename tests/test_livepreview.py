@@ -18,10 +18,10 @@ from unittest.mock import patch
 from PySide6.QtWidgets import QApplication
 from PySide6.QtCore import QObject,Qt,QPointF,QMetaObject
 from PySide6.QtTest import QTest
-from fx240.gui import create_engine,dispose_engine
-from fx240.preferences import Preferences
-from fx240.session import Settings,Session
-from fx240.telemetry import Metric
+from fx360.gui import create_engine,dispose_engine
+from fx360.preferences import Preferences
+from fx360.session import Settings,Session
+from fx360.telemetry import Metric
 app=QApplication([]);app.setQuitOnLastWindowClosed(False)
 class Transport:
     active=0;maximum=0;opens=0
@@ -52,7 +52,7 @@ def finish(action):
     wait(lambda:not live.active)
 with tempfile.TemporaryDirectory() as folder:
     prefs=Preferences(Path(folder)/'settings.json')
-    with patch('fx240.gui.find_devices',return_value=['/dev/hidraw999']):
+    with patch('fx360.gui.find_devices',return_value=['/dev/hidraw999']):
         engine,bridge=create_engine(app,Settings(),preferences=prefs,provider=lambda:[Metric('ct','CPU synthetic',45,'C','synthetic')],session_factory=lambda *a,**k:Session(*a,transport_factory=Transport,**k))
     window=engine.rootObjects()[0];bridge.startup()
     wait(lambda:bridge.sending and bridge.session.frames>=2)
@@ -173,7 +173,7 @@ with tempfile.TemporaryDirectory() as folder:
     assert not bridge.requestClose()
     QTest.qWait(30);assert dialog.property('visible')
     QTest.keyClick(window,Qt.Key_Escape);assert live.active
-    with patch('fx240.gui.QCoreApplication.quit'):
+    with patch('fx360.gui.QCoreApplication.quit'):
         assert not bridge.requestClose()
         finish('return')
         wait(lambda:not bridge.running)

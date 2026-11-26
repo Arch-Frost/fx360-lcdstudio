@@ -47,7 +47,7 @@ class Decoder:
         self.generation=0;self.restart_at=0;self.anchor=0
         self.last=None;self.index=-1;self.error=False;self.underruns=0;self.peak_queue=0
         self.refs=0;self.cleanup_timeout=False
-        self.thread=threading.Thread(target=self._run,args=(payload,),daemon=True,name='fx240-gif-stream')
+        self.thread=threading.Thread(target=self._run,args=(payload,),daemon=True,name='fx360-gif-stream')
         self.thread.start()
         if not self.ready.wait(3) or self.error:
             self.close();raise ValueError('GIF decoder could not start')

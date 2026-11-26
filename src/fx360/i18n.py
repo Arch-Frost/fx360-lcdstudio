@@ -271,7 +271,7 @@ SPANISH = {
 
     'Custom accent':'Acento personalizado','Done':'Listo','Hue':'Tono',
     'Hex color':'Color hexadecimal','Use #RRGGBB':'Usá #RRGGBB',
-    'FX240 / Display studio':'FX240 / Estudio LCD',
+    'FX360 / Display studio':'FX360 / Estudio LCD',
     'Display':'Pantalla','Display studio':'Estudio LCD','Sensors':'Sensores',
     'Diagnostics':'Diagnóstico','Settings':'Ajustes','LCD STUDIO':'ESTUDIO LCD',
     'Personalize the content on your LCD.':'Personalizá el contenido de tu LCD.',
@@ -329,7 +329,7 @@ SPANISH = {
     'Presets adjust frame rate, JPEG quality, and report delay together. Custom values remain available below.':'Los perfiles ajustan FPS, calidad JPEG y pausa USB juntos. Los valores individuales están en los ajustes avanzados.',
     'Use a local TrueType font or leave this empty for bundled Outfit. A missing font is rejected without interrupting output.':'Usá una fuente TrueType local o dejá este campo vacío para Outfit. Una fuente inválida no interrumpe la salida.',
     'Changes the weight of variable fonts from 100 to 900. Static fonts keep their original weight.':'Cambia el grosor de fuentes variables de 100 a 900. Las fuentes estáticas conservan su grosor original.',
-    'The USB device must match FX240 identity. Pause LCD output before changing it. Device paths are rediscovered at startup.':'El dispositivo USB debe coincidir con la identidad del FX240. Detené la salida para cambiarlo. La ruta se detecta al iniciar.',
+    'The USB device must match FX360 identity. Pause LCD output before changing it. Device paths are rediscovered at startup.':'El dispositivo USB debe coincidir con la identidad del FX360. Detené la salida para cambiarlo. La ruta se detecta al iniciar.',
     'Limits generated frames per second, up to 24. This does not measure the physical LCD refresh rate.':'Limita los fotogramas generados por segundo, hasta 24. No mide la frecuencia física de actualización del LCD.',
     'Higher quality can increase image detail and USB payload size. Range: 1 to 95.':'Una calidad mayor puede aumentar el detalle y los datos enviados por USB. Rango: 1 a 95.',
     'Pause between HID reports in milliseconds. Lower values may improve transmission time but require hardware validation.':'Pausa entre informes HID, en milisegundos. Reducirla puede acelerar el envío, pero requiere validación en el equipo.',

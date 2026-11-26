@@ -8,13 +8,13 @@ import threading
 import unittest
 from unittest.mock import Mock
 from PIL import Image
-from fx240.scene import parse_scene,scene_json,default_scene,layer,SceneRenderer,gradient_surface
-from fx240.focus import font,resolve_font
-from fx240.preferences import Preferences
-from fx240.profiles import ProfileStore
-from fx240.session import Settings,Session
-from fx240.telemetry import Metric
-from fx240.media import encode
+from fx360.scene import parse_scene,scene_json,default_scene,layer,SceneRenderer,gradient_surface
+from fx360.focus import font,resolve_font
+from fx360.preferences import Preferences
+from fx360.profiles import ProfileStore
+from fx360.session import Settings,Session
+from fx360.telemetry import Metric
+from fx360.media import encode
 
 
 def metrics():

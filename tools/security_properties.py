@@ -13,12 +13,12 @@ import unittest
 from unittest.mock import patch
 from hypothesis import given, settings, strategies as st
 from PIL import Image, UnidentifiedImageError
-from fx240.media import load
-from fx240.preferences import Preferences
-from fx240.protocol import build_reports
-from fx240.scene import parse_scene,scene_json,layer
-from fx240.profiles import validate_library
-from fx240.transport import Hidraw
+from fx360.media import load
+from fx360.preferences import Preferences
+from fx360.protocol import build_reports
+from fx360.scene import parse_scene,scene_json,layer
+from fx360.profiles import validate_library
+from fx360.transport import Hidraw
 
 PROPERTY = settings(max_examples=100, deadline=None, database=None, derandomize=True)
 scalar = st.one_of(st.none(), st.booleans(), st.integers(-10000, 10000),
@@ -57,7 +57,7 @@ class InputProperties(unittest.TestCase):
     @PROPERTY
     @given(st.text(max_size=128).filter(lambda value: re.fullmatch(r'/dev/hidraw[0-9]+', value) is None))
     def test_other_paths_never_reach_device_open(self, path):
-        with patch('fx240.transport.os.open') as opened:
+        with patch('fx360.transport.os.open') as opened:
             with self.assertRaises(ValueError):
                 with Hidraw(path):
                     self.fail('Rejected path was opened')
@@ -77,7 +77,7 @@ class InputProperties(unittest.TestCase):
     @PROPERTY
     @given(json_value)
     def test_scene_metadata_never_opens_files(self,value):
-        with patch('fx240.localfiles.os.open') as opened:
+        with patch('fx360.localfiles.os.open') as opened:
             try:
                 scene=parse_scene(json.dumps(value))
             except ValueError:
@@ -93,7 +93,7 @@ class InputProperties(unittest.TestCase):
            st.sampled_from(['source','smooth','script','https://example.invalid']))
     def test_rotation_and_unit_metadata_remain_bounded(self,angle,unit,pacing):
         payload={'version':1,'temperature_unit':unit,'layers':[layer('a','text',rotation=angle,gif_pacing=pacing)]}
-        with patch('fx240.localfiles.os.open') as opened:
+        with patch('fx360.localfiles.os.open') as opened:
             try:scene=parse_scene(scene_json(payload))
             except ValueError:
                 self.assertFalse(type(angle) is int and 0<=angle<=359 and unit in ('inherit','C','F') and pacing in ('source','smooth'))
@@ -107,7 +107,7 @@ class InputProperties(unittest.TestCase):
     @PROPERTY
     @given(json_value)
     def test_profile_metadata_never_opens_assets(self,value):
-        with patch('fx240.localfiles.os.open') as opened:
+        with patch('fx360.localfiles.os.open') as opened:
             try:library=validate_library(value)
             except ValueError:pass
             else:self.assertLessEqual(len(library['profiles']),8)

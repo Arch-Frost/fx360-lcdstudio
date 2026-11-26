@@ -7,13 +7,13 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from PIL import Image
-from fx240.background import Background,cached_frames
-from fx240.focus import Focus
-from fx240.media import encode
-from fx240.preferences import Preferences
-from fx240.session import Settings,Session
-from fx240.systemfonts import catalog
-from fx240.telemetry import Metric
+from fx360.background import Background,cached_frames
+from fx360.focus import Focus
+from fx360.media import encode
+from fx360.preferences import Preferences
+from fx360.session import Settings,Session
+from fx360.systemfonts import catalog
+from fx360.telemetry import Metric
 
 
 def synthetic_metrics():
@@ -50,7 +50,7 @@ class CompositionTests(unittest.TestCase):
             background=Background(path)
             self.assertIsNotNone(background._stream)
             background.close()
-            with patch('fx240.gifstream.MAX_FRAMES',120):
+            with patch('fx360.gifstream.MAX_FRAMES',120):
                 with self.assertRaisesRegex(ValueError,'decoding limits'):Background(path)
             path.write_bytes(b'not image data')
             with self.assertRaisesRegex(ValueError,'could not be loaded'):Background(path)
@@ -99,7 +99,7 @@ class CompositionTests(unittest.TestCase):
     def test_font_catalog_rejects_unsupported_records_without_commands_from_input(self):
         text='Zeta\tRegular\t/usr/share/fonts/example.ttf\t0\nAlpha\tLight\t/usr/share/fonts/alpha.otf\t0\n'
         text+='Collection\tRegular\t/usr/share/fonts/example.ttc\t1\nRelative\tRegular\trelative.ttf\t0\ninvalid\n'
-        with patch('fx240.systemfonts.fontconfig_output',return_value=text.encode()):
+        with patch('fx360.systemfonts.fontconfig_output',return_value=text.encode()):
             self.assertEqual(catalog(),[('Alpha · Light','/usr/share/fonts/alpha.otf'),('Zeta · Regular','/usr/share/fonts/example.ttf')])
-        with patch('fx240.systemfonts.fontconfig_output',side_effect=OSError('synthetic path detail')):
+        with patch('fx360.systemfonts.fontconfig_output',side_effect=OSError('synthetic path detail')):
             with self.assertRaisesRegex(ValueError,'^System font discovery failed$'):catalog()

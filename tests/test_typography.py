@@ -3,7 +3,7 @@ import importlib.util
 from pathlib import Path
 import unittest
 from unittest.mock import Mock,patch
-from fx240.typography import capabilities,_capabilities,font,resolve_font
+from fx360.typography import capabilities,_capabilities,font,resolve_font
 
 
 class TypographyTests(unittest.TestCase):
@@ -16,7 +16,7 @@ class TypographyTests(unittest.TestCase):
         face=Mock();face.getname.return_value=('Synthetic Family','Regular')
         face.get_variation_axes.side_effect=OSError('not variable')
         _capabilities.cache_clear()
-        with patch('fx240.typography.load_font',return_value=face):
+        with patch('fx360.typography.load_font',return_value=face):
             info=_capabilities('/synthetic/regular.ttf',0,1)
         self.assertFalse(info['variable']);self.assertEqual(info['style'],'Regular')
         _capabilities.cache_clear()
@@ -24,9 +24,9 @@ class TypographyTests(unittest.TestCase):
     @unittest.skipUnless(importlib.util.find_spec('PySide6'),'Optional Qt dependency missing')
     def test_static_style_selection_uses_another_real_font_path(self):
         from PySide6.QtCore import QCoreApplication
-        from fx240.workspace import EditorWorkspace
-        from fx240.profiles import ProfileStore
-        from fx240.session import Settings
+        from fx360.workspace import EditorWorkspace
+        from fx360.profiles import ProfileStore
+        from fx360.session import Settings
         app=QCoreApplication.instance() or QCoreApplication([])
         workspace=EditorWorkspace(Settings(),ProfileStore(memory=True),lambda:Settings(),lambda:[],
                     lambda:[('Synthetic Family · Regular','/synthetic/regular.ttf'),('Synthetic Family · Bold','/synthetic/bold.ttf')],lambda:'en')
@@ -41,7 +41,7 @@ class TypographyTests(unittest.TestCase):
         model.toggleSelection(reading)
         model.selectForDrag(effect)
         self.assertEqual(model.typefaceLayerIds, ['layer-1', 'layer-2'])
-        with patch('fx240.workspace.capabilities',return_value={'variable':False,'family':'Synthetic Family','style':'Regular','minimum':100,'maximum':900}):
+        with patch('fx360.workspace.capabilities',return_value={'variable':False,'family':'Synthetic Family','style':'Regular','minimum':100,'maximum':900}):
             self.assertFalse(workspace.fontInfo['variable'])
             self.assertEqual(workspace.fontStyles,['Regular','Bold'])
             self.assertEqual(workspace.fontStyleIndex,-1)

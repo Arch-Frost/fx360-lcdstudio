@@ -33,7 +33,7 @@ def validate_library(data):
 class ProfileStore:
     def __init__(self,path=None,*,memory=False):
         base=config_home()
-        self.path=Path(path) if path else base/'fx240-linux/profiles.json'
+        self.path=Path(path) if path else base/'fx360-linux/profiles.json'
         self.profiles=[];self.error='';self.memory=memory
         if memory:return
         try:

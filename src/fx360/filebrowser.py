@@ -111,7 +111,7 @@ class LocalFileBrowser(QObject):
             entries,notice=scan_folder(path,kind)
             try:self.listingReady.emit(generation,entries,notice)
             except RuntimeError:pass # The owning dialog was destroyed.
-        threading.Thread(target=run,name='fx240-file-picker',daemon=True).start()
+        threading.Thread(target=run,name='fx360-file-picker',daemon=True).start()
 
     @Slot(int,object,str)
     def _accept(self,generation,entries,notice):
@@ -153,5 +153,5 @@ def register_qml_type():
     global _registered
     if not _registered:
         from PySide6.QtQml import qmlRegisterType
-        qmlRegisterType(LocalFileBrowser,'Fx240',1,0,'LocalFileBrowser')
+        qmlRegisterType(LocalFileBrowser,'Fx360',1,0,'LocalFileBrowser')
         _registered=True

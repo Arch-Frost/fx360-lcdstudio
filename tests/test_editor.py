@@ -9,7 +9,7 @@ import unittest
 @unittest.skipUnless(importlib.util.find_spec('PySide6'),'Optional Qt dependency missing')
 class EditorTests(unittest.TestCase):
     def test_layer_model_undo_order_and_validation(self):
-        from fx240.editor import EditorModel
+        from fx360.editor import EditorModel
         model=EditorModel();original=model.payload()
         model.select(1);model.beginGesture()
         model.moveSelection(8,8);model.moveSelection(12,10);model.endGesture()
@@ -26,8 +26,8 @@ class EditorTests(unittest.TestCase):
         model.undo();self.assertEqual(model.rowCount(),count)
 
     def test_group_transforms_and_deletion_are_undoable(self):
-        from fx240.editor import EditorModel
-        from fx240.scene import layer, scene_json
+        from fx360.editor import EditorModel
+        from fx360.scene import layer, scene_json
         model = EditorModel(scene_json({'version': 1, 'layers': [
             layer('a', 'text', x=20, y=20, width=24, height=24, size=18),
             layer('b', 'media', x=60, y=20, width=24, height=24, path='/test/image.png'),
@@ -70,10 +70,10 @@ from PySide6.QtWidgets import QApplication
 from PySide6.QtCore import Qt,QPoint,QPointF,QObject,QUrl
 from PySide6.QtTest import QTest
 from PIL import Image
-from fx240.gui import create_engine,dispose_engine
-from fx240.session import Settings,Session
-from fx240.preferences import Preferences
-from fx240.telemetry import Metric
+from fx360.gui import create_engine,dispose_engine
+from fx360.session import Settings,Session
+from fx360.preferences import Preferences
+from fx360.telemetry import Metric
 app=QApplication([]);transport=Mock(side_effect=AssertionError('No real USB'))
 def factory(*args,**kwargs):return Session(*args,transport_factory=transport,**kwargs)
 def wait_until(condition):
@@ -82,7 +82,7 @@ def wait_until(condition):
     assert condition()
 with tempfile.TemporaryDirectory() as folder:
     prefs=Preferences(Path(folder)/'settings.json')
-    with patch('fx240.gui.find_devices',return_value=[]):
+    with patch('fx360.gui.find_devices',return_value=[]):
         engine,bridge=create_engine(app,Settings(),provider=lambda:[Metric('ct','CPU synthetic',45,'C','synthetic')],session_factory=factory,preferences=prefs)
     bridge.start({},False);wait_until(lambda:bridge.session.frames>0)
     window=engine.rootObjects()[0]
@@ -208,7 +208,7 @@ with tempfile.TemporaryDirectory() as folder:
     bridge.flushPreferences()
     saved_design, ui = prefs.load()
     assert saved_design.layout_mode == 'halo' and not saved_design.profile_id
-    from fx240.gui import Bridge
+    from fx360.gui import Bridge
     assert Bridge(saved_design, preferences=prefs, application=ui).activeContentName=='Halo'
     bridge.selectContent(0);wait_until(lambda:bridge.layoutMode=='focus')
     bridge.workspace.setProfileName('Example')
@@ -281,7 +281,7 @@ with tempfile.TemporaryDirectory() as folder:
     preview=bridge.workspace.session
     dispose_engine(engine)
     assert preview is None or not preview.thread.is_alive()
-    with patch('fx240.gui.find_devices',return_value=[]):
+    with patch('fx360.gui.find_devices',return_value=[]):
         restored,other=create_engine(app,loaded,provider=lambda:[],session_factory=factory,preferences=prefs)
     assert other.activeContentIndex==5 and other.settings.scene_json
     assert other.workspace.model.payload()==bridge.workspace.model.payload()
@@ -299,11 +299,11 @@ from unittest.mock import patch
 from PySide6.QtWidgets import QApplication
 from PySide6.QtCore import QObject,QPointF,Qt
 from PySide6.QtTest import QTest
-from fx240.gui import create_engine,dispose_engine
-from fx240.preferences import Preferences
-from fx240.profiles import ProfileStore
-from fx240.scene import scene_json,default_scene
-from fx240.session import Settings
+from fx360.gui import create_engine,dispose_engine
+from fx360.preferences import Preferences
+from fx360.profiles import ProfileStore
+from fx360.scene import scene_json,default_scene
+from fx360.session import Settings
 app=QApplication([])
 def wait(condition):
     deadline=time.monotonic()+4
@@ -324,7 +324,7 @@ with tempfile.TemporaryDirectory() as folder:
     payload=scene_json(default_scene())
     first,second,third=[store.save(name,payload) for name in ('First','Second','Third')]
     config=Settings(profile_id=second,layout_mode='editor',draft_profile_id=second,draft_scene_json=payload)
-    with patch('fx240.gui.find_devices',return_value=[]):
+    with patch('fx360.gui.find_devices',return_value=[]):
         engine,bridge=create_engine(app,config,provider=lambda:[],preferences=Preferences(Path(folder)/'settings.json'))
     try:
         window=engine.rootObjects()[0]
@@ -365,15 +365,15 @@ with tempfile.TemporaryDirectory() as folder:
         from pathlib import Path
         import tempfile
         from PySide6.QtCore import QCoreApplication
-        from fx240.gui import Bridge
-        from fx240.session import Settings
-        from fx240.scene import scene_json,default_scene,layer,parse_scene
-        from fx240.profiles import ProfileStore
-        from fx240.preferences import Preferences
+        from fx360.gui import Bridge
+        from fx360.session import Settings
+        from fx360.scene import scene_json,default_scene,layer,parse_scene
+        from fx360.profiles import ProfileStore
+        from fx360.preferences import Preferences
         from unittest.mock import patch
         app=QCoreApplication.instance() or QCoreApplication([])
         payload=scene_json(default_scene())
-        with patch('fx240.gui.find_devices',return_value=[]):
+        with patch('fx360.gui.find_devices',return_value=[]):
             legacy=Bridge(replace(Settings(),layout_mode='editor',scene_json=payload))
         self.assertEqual(legacy.layoutMode,'focus')
         self.assertEqual(legacy.workspace.model.payload(),scene_json(parse_scene(payload)))
@@ -382,7 +382,7 @@ with tempfile.TemporaryDirectory() as folder:
             prefs=Preferences(Path(folder)/'settings.json');profiles=ProfileStore(Path(folder)/'profiles.json')
             missing=scene_json({'version':1,'layers':[layer('a','media',x=0,y=0,width=240,height=240,path=str(Path(folder)/'missing.png'))]})
             identifier=profiles.save('Missing asset',missing)
-            with patch('fx240.gui.find_devices',return_value=[]):
+            with patch('fx360.gui.find_devices',return_value=[]):
                 bridge=Bridge(replace(Settings(),layout_mode='editor',profile_id=identifier),preferences=prefs)
             self.assertEqual(bridge.layoutMode,'focus');self.assertIn('using Focus',bridge.profileNotice)
             self.assertEqual(bridge.contentLabels,['Focus','Dual','Trace','Halo','Missing asset'])

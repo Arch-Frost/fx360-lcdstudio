@@ -1,6 +1,6 @@
 # Development and commit workflow
 
-This repository contains the native FX240 project only. Do not import code, UI assets, dependencies, or tests from the abandoned AIO Control Center project.
+This repository contains the native FX360 project only. Do not import code, UI assets, dependencies, or tests from the abandoned AIO Control Center project.
 
 ## Language
 
@@ -35,22 +35,22 @@ A local commit does not authorize publishing. Creating a GitHub repository, addi
 
 ## Reviewing CodeQL path alerts
 
-Trace the input to the filesystem operation and identify the trust boundary. For an explicitly selected local asset, use the bounded regular-file reader in `src/fx240/localfiles.py` for content and keep cache metadata local. For paths derived from untrusted names, enforce the intended directory and test traversal and link handling. Record the reasoning when dismissing an individual false positive. Keep the query enabled so it can still detect new unsafe flows. See the [security review](docs/security-review.md).
+Trace the input to the filesystem operation and identify the trust boundary. For an explicitly selected local asset, use the bounded regular-file reader in `src/fx360/localfiles.py` for content and keep cache metadata local. For paths derived from untrusted names, enforce the intended directory and test traversal and link handling. Record the reasoning when dismissing an individual false positive. Keep the query enabled so it can still detect new unsafe flows. See the [security review](docs/security-review.md).
 
 ## Code structure
 
 | Responsibility | Location |
 | --- | --- |
-| Qt/QML interface and application controller | `src/fx240/qml/`, `gui.py`, `i18n.py` |
-| Worker, live configuration, and frame events | `src/fx240/session.py` |
-| Telemetry collection | `src/fx240/telemetry.py` |
-| Focus rendering, media, and overlays | `src/fx240/focus.py`, `media.py`, `background.py`, `gifstream.py`, `overlay.py`, `dashboard.py` |
-| Composition schema, editing, and private profiles | `src/fx240/scene.py`, `editor.py`, `workspace.py`, `livepreview.py`, `profiles.py` |
-| Local fonts, asset browsing, and circular preview | `src/fx240/typography.py`, `systemfonts.py`, `filebrowser.py`, `preview.py` |
-| HID framing and verified transport | `src/fx240/protocol.py`, `transport.py` |
-| Preferences, tray, and login startup | `src/fx240/preferences.py`, `tray.py`, `autostart.py` |
-| Sleep/shutdown coordination and standby fallback | `src/fx240/sleep.py`, `shutdown.py`, `guard.py`, `idle.py`, `lifecycle.py` |
-| CLI and scheduling | `src/fx240/cli.py`, `player.py` |
+| Qt/QML interface and application controller | `src/fx360/qml/`, `gui.py`, `i18n.py` |
+| Worker, live configuration, and frame events | `src/fx360/session.py` |
+| Telemetry collection | `src/fx360/telemetry.py` |
+| Focus rendering, media, and overlays | `src/fx360/focus.py`, `media.py`, `background.py`, `gifstream.py`, `overlay.py`, `dashboard.py` |
+| Composition schema, editing, and private profiles | `src/fx360/scene.py`, `editor.py`, `workspace.py`, `livepreview.py`, `profiles.py` |
+| Local fonts, asset browsing, and circular preview | `src/fx360/typography.py`, `systemfonts.py`, `filebrowser.py`, `preview.py` |
+| HID framing and verified transport | `src/fx360/protocol.py`, `transport.py` |
+| Preferences, tray, and login startup | `src/fx360/preferences.py`, `tray.py`, `autostart.py` |
+| Sleep/shutdown coordination and standby fallback | `src/fx360/sleep.py`, `shutdown.py`, `guard.py`, `idle.py`, `lifecycle.py` |
+| CLI and scheduling | `src/fx360/cli.py`, `player.py` |
 | Regression checks, diagnostic tools, and build inputs | `tests/`, `tools/`, `examples/`, `packaging/` |
 
 Keep rendering, sensor acquisition, output scheduling, and UI responsibilities separate. A bounded latest-frame queue connects the worker to the GUI. Add regression checks for behavior changes; exploratory measurement output belongs outside the repository. Keep only concise validation conclusions and the aggregate evidence needed to support them.
@@ -59,4 +59,4 @@ The first commit snapshots the implementation developed before Git tracking. Do 
 
 ## Interface language and local preferences
 
-Keep source keys, comments, docs, and commits in English. Add Spanish UI translations in `src/fx240/i18n.py` and route QML labels through the translation function. Do not translate canonical enum values or Linux sensor identities. Tests must use temporary preference paths or omit the optional preference store; never read/write a contributor's real configuration. Keep local preference files and font paths out of published evidence.
+Keep source keys, comments, docs, and commits in English. Add Spanish UI translations in `src/fx360/i18n.py` and route QML labels through the translation function. Do not translate canonical enum values or Linux sensor identities. Tests must use temporary preference paths or omit the optional preference store; never read/write a contributor's real configuration. Keep local preference files and font paths out of published evidence.

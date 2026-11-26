@@ -6,11 +6,11 @@ from pathlib import Path
 import unittest
 from unittest.mock import Mock
 from PIL import Image
-from fx240.session import Settings,Session
-from fx240.focus import Focus
-from fx240.background import Background
-from fx240.preferences import Preferences
-from fx240.scene import layer,scene_json
+from fx360.session import Settings,Session
+from fx360.focus import Focus
+from fx360.background import Background
+from fx360.preferences import Preferences
+from fx360.scene import layer,scene_json
 
 
 class AdvancedFpsTests(unittest.TestCase):

@@ -21,7 +21,7 @@ def run():
     from .gui import create_engine,dispose_engine
     from .session import Settings,Session
     from .telemetry import Metric
-    app=QApplication.instance() or QApplication(['fx240-self-test'])
+    app=QApplication.instance() or QApplication(['fx360-self-test'])
     app.setQuitOnLastWindowClosed(False)
     attempts=[]
     def forbid(path):
@@ -32,7 +32,7 @@ def run():
              Metric('gt','GPU synthetic',38,'C','synthetic'),Metric('gf','GPU synthetic',1800,'MHz','synthetic')]
     import tempfile
     from PIL import Image
-    fixture=tempfile.TemporaryDirectory(prefix='fx240-gif-check-')
+    fixture=tempfile.TemporaryDirectory(prefix='fx360-gif-check-')
     path=Path(fixture.name)/'synthetic.gif'
     frames=[Image.new('RGB',(32,32),(index%255,(index*3)%255,80)) for index in range(130)]
     frames[0].save(path,save_all=True,append_images=frames[1:],duration=40,loop=0)
@@ -43,7 +43,7 @@ def run():
     def inspect():
         try:
             window=engine.rootObjects()[0]
-            require(window.title()=='FX240 LCD STUDIO', 'Unexpected application title')
+            require(window.title()=='FX360 LCD STUDIO', 'Unexpected application title')
             from . import __version__
             require(bridge.applicationVersion==__version__, 'Unexpected application version')
             require(not window.grabWindow().isNull(), 'Window capture is unavailable')
@@ -69,7 +69,7 @@ def run():
             require('GIF' not in window.findChild(QObject,'outputRateLabel').property('text'),'Experimental buffer badge remains in output controls')
             # Exercise the packaged registered QML type without listing user files.
             import tempfile,time
-            with tempfile.TemporaryDirectory(prefix='fx240-picker-check-') as folder:
+            with tempfile.TemporaryDirectory(prefix='fx360-picker-check-') as folder:
                 picker=window.findChild(QObject,'mediaAssetPicker')
                 picker.setProperty('initialPath',folder)
                 QMetaObject.invokeMethod(picker,'open')
@@ -94,7 +94,7 @@ def run():
     if attempts:errors.append('Unexpected HID access')
     from .gifstream import statistics
     if statistics(bridge.session.thread).get('streams')!=0:errors.append('GIF stream did not close')
-    result={'gif_buffering':True,'application':'FX240 LCD STUDIO','frozen':bool(getattr(sys,'frozen',False)),
+    result={'gif_buffering':True,'application':'FX360 LCD STUDIO','frozen':bool(getattr(sys,'frozen',False)),
             'qml_loaded':True,'frames':bridge.session.frames,'hid_open_attempts':len(attempts),
             'preferences_store_enabled':bridge.preferences is not None,'errors':errors}
     dispose_engine(engine)

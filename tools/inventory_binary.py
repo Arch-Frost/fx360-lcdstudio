@@ -50,8 +50,8 @@ def main():
             components.append({'file': relative.as_posix(),
                                'sha256': hashlib.sha256(data).hexdigest()})
     report = {
-        'format': 'fx240-bundle-inventory-v1', 'complete_sbom': False,
-        'artifact': 'fx240-lcd-studio', 'binary_sha256': sha256(args.binary),
+        'format': 'fx360-bundle-inventory-v1', 'complete_sbom': False,
+        'artifact': 'fx360-lcd-studio', 'binary_sha256': sha256(args.binary),
         'python_version': version(manifest['python']),
         'qt_version': version(manifest['qt_version']),
         'python_distribution_versions': packages,

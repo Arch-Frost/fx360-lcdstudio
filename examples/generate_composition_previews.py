@@ -4,8 +4,8 @@ import argparse
 import math
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
-from fx240.focus import Focus
-from fx240.telemetry import Metric
+from fx360.focus import Focus
+from fx360.telemetry import Metric
 
 
 def metrics():
@@ -26,7 +26,7 @@ def main():
         backdrops.append(image.filter(ImageFilter.GaussianBlur(4)))
     background=args.output_dir/'synthetic-waves.gif'
     backdrops[0].save(background,save_all=True,append_images=backdrops[1:],duration=50,loop=0)
-    font_path=Path(__file__).resolve().parents[1]/'src/fx240/assets/fonts/Outfit.ttf'
+    font_path=Path(__file__).resolve().parents[1]/'src/fx360/assets/fonts/Outfit.ttf'
     face=ImageFont.truetype(str(font_path),20)
     small=ImageFont.truetype(str(font_path),14)
     themes=[Focus(provider=metrics,animation=effect,temperature_decimals=1,

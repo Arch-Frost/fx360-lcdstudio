@@ -90,7 +90,7 @@ class GalleryThumbnails(QObject):
         if pending:
             self.cancel = threading.Event()
             self.worker = threading.Thread(target=self.render, args=(pending, self.cancel),
-                                           name='fx240-thumbnails', daemon=True)
+                                           name='fx360-thumbnails', daemon=True)
             self.worker.start()
 
     def render(self, pending, cancel):

@@ -16,7 +16,7 @@ def frame(index=0):
     for x, color, label in ((12, 'red', 'R'), (88, 'lime', 'G'), (164, 'blue', 'B')):
         draw.rectangle((x, 52, x+63, 106), fill=color)
         draw.text((x+28, 112), label, fill='white')
-    draw.text((45, 140), 'FX240 LINUX TEST', fill='white')
+    draw.text((45, 140), 'FX360 LINUX TEST', fill='white')
     draw.text((90, 161), f'{index:02d}', fill='white')
     x = 18 + index * 10
     draw.rectangle((12, 185, 227, 202), outline='white')

@@ -6,7 +6,7 @@ import sys
 import tempfile
 from .localfiles import read_regular
 
-MARKER = 'X-FX240-LCD-STUDIO-Managed=true'
+MARKER = 'X-FX360-LCD-STUDIO-Managed=true'
 
 
 def desktop_string(value):
@@ -25,10 +25,10 @@ class Autostart:
     def __init__(self, config_home=None, command=None):
         home=Path(config_home or os.environ.get('XDG_CONFIG_HOME') or Path.home()/'.config')
         if not home.is_absolute():raise ValueError('Configuration directory must be absolute')
-        self.path=home/'autostart/org.fx240lcdstudio.desktop'
+        self.path=home/'autostart/org.fx360lcdstudio.desktop'
         # Preserve the virtual environment path rather than resolving its symlink.
         self.command=tuple(command or ((sys.executable,'gui','--start-minimized') if getattr(sys,'frozen',False)
-                           else (sys.executable,'-m','fx240','gui','--start-minimized')))
+                           else (sys.executable,'-m','fx360','gui','--start-minimized')))
         if not Path(self.command[0]).is_absolute() or '=' in self.command[0]:
             raise ValueError('Startup executable must be an absolute path without =')
         for arg in self.command:desktop_string(arg)
@@ -54,7 +54,7 @@ class Autostart:
             if content:self.path.unlink()
             return
         if not Path(self.command[0]).is_file():raise OSError('Startup executable no longer exists')
-        text='\n'.join(('[Desktop Entry]','Type=Application','Name=FX240 LCD STUDIO',
+        text='\n'.join(('[Desktop Entry]','Type=Application','Name=FX360 LCD STUDIO',
                         'Comment=Start the LCD studio minimized after graphical login',
                         'Exec='+' '.join(exec_argument(arg) for arg in self.command),
                         'TryExec='+desktop_string(self.command[0]),'Terminal=false',MARKER,''))

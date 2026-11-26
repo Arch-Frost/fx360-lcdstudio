@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-spec = importlib.util.spec_from_file_location('fx240_capture_example', Path(__file__).resolve().parents[1]/'examples/compare_usb_capture.py')
+spec = importlib.util.spec_from_file_location('fx360_capture_example', Path(__file__).resolve().parents[1]/'examples/compare_usb_capture.py')
 capture_example = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(capture_example)
 

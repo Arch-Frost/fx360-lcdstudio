@@ -55,17 +55,17 @@ jobs:
           .venv-build/bin/python -m pip check
           .venv-build/bin/python tools/build_binary.py
           .venv-build/bin/python tools/inventory_binary.py \
-            --binary dist/fx240-lcd-studio --manifest build/build-environment.json \
-            --output "$RUNNER_TEMP/fx240-build-inventory.json"
+            --binary dist/fx360-lcd-studio --manifest build/build-environment.json \
+            --output "$RUNNER_TEMP/fx360-build-inventory.json"
       - name: Check standalone executable without the build environment
         run: |
           runtime_dir=$(mktemp -d)
-          cp dist/fx240-lcd-studio "$runtime_dir/"
+          cp dist/fx360-lcd-studio "$runtime_dir/"
           mv .venv-build "$runtime_dir/build-environment"
           cd "$runtime_dir"
           env -u PYTHONPATH -u PYTHONHOME -u VIRTUAL_ENV \
-            PYTHONNOUSERSITE=1 ./fx240-lcd-studio self-test
-          ./fx240-lcd-studio --help
+            PYTHONNOUSERSITE=1 ./fx360-lcd-studio self-test
+          ./fx360-lcd-studio --help
 
   arch-package:
     runs-on: ubuntu-24.04
@@ -84,24 +84,24 @@ jobs:
       - name: Build the checked-out commit as an unprivileged user
         run: |
           useradd --create-home packager
-          install -d /tmp/fx240-package
-          install -m644 packaging/arch/PKGBUILD /tmp/fx240-package/PKGBUILD
-          git clone --mirror --no-hardlinks . /tmp/fx240-package/fx240-lcdstudio
-          chown -R packager:packager /tmp/fx240-package
-          runuser -u packager -- env "FX240_SOURCE_REF=commit=$GITHUB_SHA" \
-            sh -c 'cd /tmp/fx240-package && makepkg --holdver --noconfirm --cleanbuild'
+          install -d /tmp/fx360-package
+          install -m644 packaging/arch/PKGBUILD /tmp/fx360-package/PKGBUILD
+          git clone --mirror --no-hardlinks . /tmp/fx360-package/fx360-lcdstudio
+          chown -R packager:packager /tmp/fx360-package
+          runuser -u packager -- env "FX360_SOURCE_REF=commit=$GITHUB_SHA" \
+            sh -c 'cd /tmp/fx360-package && makepkg --holdver --noconfirm --cleanbuild'
       - name: Install and check the package
         run: |
-          pacman -U --noconfirm /tmp/fx240-package/*.pkg.tar.zst
-          desktop-file-validate /usr/share/applications/org.fx240lcdstudio.desktop
-          test -f /usr/share/icons/hicolor/scalable/apps/org.fx240lcdstudio.svg
-          test -f /usr/share/licenses/fx240-lcd-studio-git/NOTICE.md
-          runuser -u packager -- /usr/bin/fx240-lcd-studio self-test
-          runuser -u packager -- /usr/bin/fx240 --help
+          pacman -U --noconfirm /tmp/fx360-package/*.pkg.tar.zst
+          desktop-file-validate /usr/share/applications/org.fx360lcdstudio.desktop
+          test -f /usr/share/icons/hicolor/scalable/apps/org.fx360lcdstudio.svg
+          test -f /usr/share/licenses/fx360-lcd-studio-git/NOTICE.md
+          runuser -u packager -- /usr/bin/fx360-lcd-studio self-test
+          runuser -u packager -- /usr/bin/fx360 --help
       - name: Check package removal
         run: |
-          pacman -R --noconfirm fx240-lcd-studio-git
-          test ! -e /usr/bin/fx240-lcd-studio
-          test ! -e /usr/bin/fx240
-          test ! -e /usr/share/applications/org.fx240lcdstudio.desktop
-          test ! -e /usr/share/icons/hicolor/scalable/apps/org.fx240lcdstudio.svg
+          pacman -R --noconfirm fx360-lcd-studio-git
+          test ! -e /usr/bin/fx360-lcd-studio
+          test ! -e /usr/bin/fx360
+          test ! -e /usr/share/applications/org.fx360lcdstudio.desktop
+          test ! -e /usr/share/icons/hicolor/scalable/apps/org.fx360lcdstudio.svg

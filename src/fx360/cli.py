@@ -17,7 +17,7 @@ from .timing import DEFAULT_FPS, MAX_FPS
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="FX240 LCD STUDIO; experimental native Linux client. CLI simulation by default, GUI auto-starts LCD output")
+    parser = argparse.ArgumentParser(description="FX360 LCD STUDIO; experimental native Linux client. CLI simulation by default, GUI auto-starts LCD output")
     parser.add_argument("mode", choices=("image", "gif", "dashboard", "sensors", "focus", "gui", "self-test"))
     parser.add_argument("--start-minimized", action="store_true", help="GUI: start in the tray, or minimize normally when no tray is available")
     # Accept old trial/autostart commands; buffering is now automatic.

@@ -4,12 +4,12 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
-from fx240.localfiles import read_regular
-from fx240.autostart import Autostart
-from fx240.preferences import Preferences
-from fx240.lifecycle import LifecycleTrace
-from fx240.session import Settings
-from fx240.focus import resolve_font
+from fx360.localfiles import read_regular
+from fx360.autostart import Autostart
+from fx360.preferences import Preferences
+from fx360.lifecycle import LifecycleTrace
+from fx360.session import Settings
+from fx360.focus import resolve_font
 import json
 
 
@@ -32,7 +32,7 @@ class LocalFileTests(unittest.TestCase):
             startup=Autostart(folder)
             startup.path.parent.mkdir()
             os.mkfifo(startup.path)
-            with patch('fx240.localfiles.os.open') as opened:
+            with patch('fx360.localfiles.os.open') as opened:
                 self.assertTrue(Preferences(startup.path).load()[0]==Settings())
                 for enabled in (True,False):
                     with self.assertRaises(OSError):startup.set_enabled(enabled)
@@ -46,7 +46,7 @@ class LocalFileTests(unittest.TestCase):
                 path.unlink();os.mkfifo(path)
                 self.assertTrue(flags & os.O_NONBLOCK)
                 return original(name,flags)
-            with patch('fx240.localfiles.os.open',side_effect=replace_then_open):
+            with patch('fx360.localfiles.os.open',side_effect=replace_then_open):
                 with self.assertRaisesRegex(ValueError,'regular file'):read_regular(path,100)
 
     def test_growing_file_still_has_a_byte_limit(self):
@@ -56,7 +56,7 @@ class LocalFileTests(unittest.TestCase):
             def grow_then_read(fd,*args,**kwargs):
                 with path.open('ab') as stream:stream.write(b'b'*20)
                 return original(fd,*args,**kwargs)
-            with patch('fx240.localfiles.os.fdopen',side_effect=grow_then_read):
+            with patch('fx360.localfiles.os.fdopen',side_effect=grow_then_read):
                 with self.assertRaisesRegex(ValueError,'byte limit'):read_regular(path,10)
 
     def test_trace_hardlink_preserves_target_contents_and_permissions(self):
@@ -79,7 +79,7 @@ class LocalFileTests(unittest.TestCase):
             font=Path(folder)/'font.ttf';os.mkfifo(font)
             path=Path(folder)/'settings.json'
             path.write_text(json.dumps({'version':1,'display':{'font_path':str(font)}}))
-            with patch('fx240.focus.ImageFont.truetype') as decoder:
+            with patch('fx360.focus.ImageFont.truetype') as decoder:
                 with self.assertRaises(ValueError):resolve_font(font)
                 store=Preferences(path);settings,_=store.load()
                 self.assertIsNone(settings.font_path)

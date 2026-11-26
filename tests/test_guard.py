@@ -8,21 +8,21 @@ import tempfile
 import time
 import unittest
 from unittest.mock import patch
-from fx240.guard import StandbyGuard,configuration_valid
-from fx240.lifecycle import LifecycleTrace
+from fx360.guard import StandbyGuard,configuration_valid
+from fx360.lifecycle import LifecycleTrace
 
 SCRIPT=r'''
 import os,json,time,fcntl,signal
 from pathlib import Path
-from fx240.guard import StandbyGuard
-from fx240.lifecycle import LifecycleTrace
-from fx240.session import Settings,Session
-from fx240.telemetry import Metric
-from fx240.media import encode
-from fx240.protocol import build_reports
-from fx240.idle import render_idle
-root=Path(os.environ['FX240_GUARD_TEST_ROOT'])
-mode=os.environ['FX240_GUARD_TEST_MODE']
+from fx360.guard import StandbyGuard
+from fx360.lifecycle import LifecycleTrace
+from fx360.session import Settings,Session
+from fx360.telemetry import Metric
+from fx360.media import encode
+from fx360.protocol import build_reports
+from fx360.idle import render_idle
+root=Path(os.environ['FX360_GUARD_TEST_ROOT'])
+mode=os.environ['FX360_GUARD_TEST_MODE']
 idle=build_reports(encode(render_idle(),65,180))
 def record(event):
     fd=os.open(root/'transport.jsonl',os.O_WRONLY|os.O_APPEND|os.O_CREAT,0o600)
@@ -39,7 +39,7 @@ class Device:
         record({'event':'send','standby':reports==idle});return 0,[]
     def __exit__(self,*args):self.file.close();record({'event':'closed'})
 trace=LifecycleTrace(root/'trace.jsonl');trace.emit('session-start')
-if os.environ.get('FX240_GUARD_CLOSE_STDIO')=='1':
+if os.environ.get('FX360_GUARD_CLOSE_STDIO')=='1':
     os.close(0);os.close(1)
 guard=StandbyGuard(trace=trace,transport_factory=lambda path:Device(),lock_timeout=.15).start()
 config=Settings(device='/dev/fake')
@@ -71,7 +71,7 @@ class GuardTests(unittest.TestCase):
     def trial(self,mode,closed_stdio=False):
         with tempfile.TemporaryDirectory() as home:
             result=subprocess.run([sys.executable,'-c',SCRIPT],capture_output=True,text=True,timeout=8,
-                                  env={**os.environ,'FX240_GUARD_TEST_ROOT':home,'FX240_GUARD_TEST_MODE':mode,'FX240_GUARD_CLOSE_STDIO':'1' if closed_stdio else '0'})
+                                  env={**os.environ,'FX360_GUARD_TEST_ROOT':home,'FX360_GUARD_TEST_MODE':mode,'FX360_GUARD_CLOSE_STDIO':'1' if closed_stdio else '0'})
             self.assertEqual(result.returncode,0 if mode=='graceful' else 23,result.stdout+result.stderr)
             root=Path(home);deadline=time.monotonic()+3
             while time.monotonic()<deadline:
@@ -117,7 +117,7 @@ class GuardTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as home:
             root=Path(home)
             process=subprocess.Popen([sys.executable,'-c',SCRIPT],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,start_new_session=True,
-                                     env={**os.environ,'FX240_GUARD_TEST_ROOT':home,'FX240_GUARD_TEST_MODE':'scope-term'})
+                                     env={**os.environ,'FX360_GUARD_TEST_ROOT':home,'FX360_GUARD_TEST_MODE':'scope-term'})
             try:
                 deadline=time.monotonic()+3
                 while not (root/'ready').exists() and process.poll() is None and time.monotonic()<deadline:time.sleep(.01)
@@ -151,7 +151,7 @@ class GuardTests(unittest.TestCase):
             with (root/'lock').open('ab') as lock:
                 fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
                 result=subprocess.run([sys.executable,'-c',SCRIPT],capture_output=True,text=True,timeout=5,
-                                      env={**os.environ,'FX240_GUARD_TEST_ROOT':home,'FX240_GUARD_TEST_MODE':'lock-held'})
+                                      env={**os.environ,'FX360_GUARD_TEST_ROOT':home,'FX360_GUARD_TEST_MODE':'lock-held'})
                 self.assertEqual(result.returncode,23,result.stdout+result.stderr)
                 deadline=time.monotonic()+2
                 while time.monotonic()<deadline:

@@ -12,9 +12,9 @@ import json,math,os,platform,signal,threading,time
 from pathlib import Path
 from PySide6.QtCore import QTimer,Qt
 from PySide6.QtGui import QGuiApplication
-from fx240.gui import create_engine,dispose_engine
-from fx240.session import Settings,Session,find_devices
-from fx240.focus import Focus
+from fx360.gui import create_engine,dispose_engine
+from fx360.session import Settings,Session,find_devices
+from fx360.focus import Focus
 from benchmark_stream import diagnostic_frame,percentile
 
 
@@ -120,7 +120,7 @@ def main():
         from PySide6.QtCore import QObject
         control=window.findChild(QObject,'fpsControl')
         control.setProperty('to',120);control.setProperty('value',int(args.fps))
-    window.setTitle('FX240 benchmark / '+str(args.fps)+' FPS / '+('COUNTER' if args.counter else 'FOCUS'))
+    window.setTitle('FX360 benchmark / '+str(args.fps)+' FPS / '+('COUNTER' if args.counter else 'FOCUS'))
     serial_to_frame={};original_apply=bridge.apply_frame
     def apply(event):
         nonlocal last_applied

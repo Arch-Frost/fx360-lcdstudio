@@ -3,16 +3,16 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "fx240-linux"
+name = "fx360-linux"
 version = "0.3.0rc3"
-description = "FX240 LCD STUDIO: experimental native Linux display client for ID-COOLING FX240"
+description = "FX360 LCD STUDIO: experimental native Linux display client for ID-COOLING FX360"
 requires-python = ">=3.11"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE", "NOTICE.md"]
 dependencies = ["Pillow>=13.0.0"]
 
 [project.scripts]
-fx240 = "fx240.cli:main"
+fx360 = "fx360.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -23,4 +23,4 @@ build = ["PyInstaller>=6.22.3,<7"]
 analysis = ["numpy>=1.26", "opencv-python-headless>=4.8"]
 
 [tool.setuptools.package-data]
-fx240 = ["qml/*.qml", "assets/fonts/*.ttf", "assets/fonts/*.txt", "assets/fonts/*.md", "assets/icons/*.svg", "assets/icons/*.txt", "assets/icons/*.json", "assets/icons/*.md", "assets/icons/dark/*.svg", "assets/icons/light/*.svg", "assets/branding/*.svg", "assets/branding/*.md"]
+fx360 = ["qml/*.qml", "assets/fonts/*.ttf", "assets/fonts/*.txt", "assets/fonts/*.md", "assets/icons/*.svg", "assets/icons/*.txt", "assets/icons/*.json", "assets/icons/*.md", "assets/icons/dark/*.svg", "assets/icons/light/*.svg", "assets/branding/*.svg", "assets/branding/*.md"]

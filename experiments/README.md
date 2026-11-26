@@ -7,10 +7,10 @@ Desktop long-GIF buffering is integrated automatically. These optional tools rem
 Run from the repository root with Pillow installed:
 
 ```bash
-PYTHONPATH=src python experiments/gif_buffering.py generate /tmp/fx240-synthetic-360.gif --frames 360
-PYTHONPATH=src python experiments/gif_buffering.py verify /tmp/fx240-synthetic-360.gif
-PYTHONPATH=src python experiments/gif_buffering.py benchmark /tmp/fx240-synthetic-360.gif --mode eager --seconds 8
-PYTHONPATH=src python experiments/gif_buffering.py benchmark /tmp/fx240-synthetic-360.gif --mode buffered --seconds 8 --buffer 12
+PYTHONPATH=src python experiments/gif_buffering.py generate /tmp/fx360-synthetic-360.gif --frames 360
+PYTHONPATH=src python experiments/gif_buffering.py verify /tmp/fx360-synthetic-360.gif
+PYTHONPATH=src python experiments/gif_buffering.py benchmark /tmp/fx360-synthetic-360.gif --mode eager --seconds 8
+PYTHONPATH=src python experiments/gif_buffering.py benchmark /tmp/fx360-synthetic-360.gif --mode buffered --seconds 8 --buffer 12
 ```
 
 Generation refuses to overwrite existing files. Verification compares complete loops, including transparency/disposal; the timed benchmark adds only a fixed overlay and JPEG encoding. Reports omit input paths and identifiers. Keep any private media and raw reports outside the checkout. The full regression suite separately covers session ownership, seek/rewind, renderer replacement, constructor failure, two assets, suspend/resume, metadata, and cleanup.

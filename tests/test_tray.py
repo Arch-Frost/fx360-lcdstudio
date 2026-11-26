@@ -15,10 +15,10 @@ os.environ['QT_QPA_PLATFORM']='offscreen'
 os.environ['QT_QUICK_BACKEND']='software'
 from PySide6.QtCore import QObject,QTimer,Signal,Qt
 from PySide6.QtWidgets import QApplication,QSystemTrayIcon
-from fx240.gui import create_engine,dispose_engine
-from fx240.tray import TrayController,tray_icon
-from fx240.session import Settings
-from fx240.telemetry import Metric
+from fx360.gui import create_engine,dispose_engine
+from fx360.tray import TrayController,tray_icon
+from fx360.session import Settings
+from fx360.telemetry import Metric
 from unittest.mock import patch
 class FakeStartup:
     enabled=False

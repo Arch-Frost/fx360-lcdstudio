@@ -9,12 +9,12 @@ from datetime import datetime,timezone
 import io,json,math,os,signal,statistics,time
 from pathlib import Path
 from PIL import Image,ImageDraw
-from fx240.focus import Focus,font,resolve_font
-from fx240.idle import render_idle
-from fx240.media import encode
-from fx240.protocol import build_reports
-from fx240.session import find_devices
-from fx240.transport import Hidraw
+from fx360.focus import Focus,font,resolve_font
+from fx360.idle import render_idle
+from fx360.media import encode
+from fx360.protocol import build_reports
+from fx360.session import find_devices
+from fx360.transport import Hidraw
 
 
 def percentile(values,p):

@@ -9,8 +9,8 @@ from unittest.mock import Mock
 TOOLS=Path(__file__).resolve().parents[1]/'tools'
 sys.path.insert(0,str(TOOLS))
 from benchmark_stream import diagnostic_frame,percentile
-from fx240.session import Session,Settings
-from fx240.focus import Focus
+from fx360.session import Session,Settings
+from fx360.focus import Focus
 
 
 class BenchmarkTests(unittest.TestCase):

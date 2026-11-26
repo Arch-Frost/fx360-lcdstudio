@@ -4,8 +4,8 @@ import tempfile
 from pathlib import Path
 import unittest
 from PIL import Image
-from fx240.scene import layer,parse_scene,scene_json,SceneRenderer
-from fx240.profiles import ProfileStore
+from fx360.scene import layer,parse_scene,scene_json,SceneRenderer
+from fx360.profiles import ProfileStore
 
 
 class MediaZoomTests(unittest.TestCase):

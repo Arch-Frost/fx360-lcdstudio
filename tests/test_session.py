@@ -3,9 +3,9 @@ import tempfile
 from pathlib import Path
 import unittest
 from unittest.mock import Mock, patch
-from fx240.session import Settings, Snapshot, Session, find_devices
-from fx240.telemetry import Metric
-from fx240.focus import Focus, temperature
+from fx360.session import Settings, Snapshot, Session, find_devices
+from fx360.telemetry import Metric
+from fx360.focus import Focus, temperature
 
 
 def metrics():
@@ -141,9 +141,9 @@ class OutputLifecycleTests(unittest.TestCase):
         self.assertEqual(manager.__enter__.call_count,2)
         self.assertEqual(manager.__exit__.call_count,2)
         self.assertEqual(device.send.call_count,4) # two live + two standby frames
-        from fx240.media import encode
-        from fx240.protocol import build_reports
-        from fx240.idle import render_idle
+        from fx360.media import encode
+        from fx360.protocol import build_reports
+        from fx360.idle import render_idle
         idle=build_reports(encode(render_idle(),65,180))
         self.assertEqual(device.send.call_args_list[1].args[0],idle)
         self.assertEqual(device.send.call_args_list[-1].args[0],idle)
@@ -196,8 +196,8 @@ class OutputLifecycleTests(unittest.TestCase):
 class LiveConfigurationTests(unittest.TestCase):
     def test_brightness_changes_between_frames_and_reapplies_on_reopen(self):
         from dataclasses import replace
-        from fx240.protocol import build_brightness_report
-        from fx240.scene import scene_json
+        from fx360.protocol import build_brightness_report
+        from fx360.scene import scene_json
         session, device, manager = OutputLifecycleTests().make_session()
         baseline = session.settings
         dimmed = replace(baseline, layout_mode='editor',

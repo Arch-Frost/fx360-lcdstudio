@@ -17,13 +17,13 @@ from PySide6.QtWidgets import QApplication
 from PySide6.QtCore import QTimer
 from PySide6.QtGui import QSessionManager
 from PySide6.QtDBus import QDBusUnixFileDescriptor
-from fx240.gui import create_engine,dispose_engine
-from fx240.shutdown import ShutdownMonitor
-from fx240.session import Session,Settings
-from fx240.telemetry import Metric
-from fx240.media import encode
-from fx240.protocol import build_reports
-from fx240.idle import render_idle
+from fx360.gui import create_engine,dispose_engine
+from fx360.shutdown import ShutdownMonitor
+from fx360.session import Session,Settings
+from fx360.telemetry import Metric
+from fx360.media import encode
+from fx360.protocol import build_reports
+from fx360.idle import render_idle
 class Bus:
     def __init__(self,available=True):self.available=available;self.signals=[]
     def connect(self,*args):self.signals.append(args[3]);return self.available
@@ -193,7 +193,7 @@ from pathlib import Path
 monitor.dispose()
 previous=signal.getsignal(signal.SIGTERM)
 monitor=ShutdownMonitor(app,bridge,bus=bus,manager=manager)
-Path(os.environ['FX240_TEST_READY']).write_text('ready')
+Path(os.environ['FX360_TEST_READY']).write_text('ready')
 QTimer.singleShot(6000,app.quit)
 app.exec()
 assert monitor.worker_drained and not bridge.session.thread.is_alive()
@@ -206,7 +206,7 @@ print('standby-drained',flush=True)
         with tempfile.TemporaryDirectory() as home:
             ready=Path(home)/'ready'
             process=subprocess.Popen([sys.executable,'-c',script],stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                     text=True,env={**os.environ,'FX240_TEST_READY':str(ready)})
+                                     text=True,env={**os.environ,'FX360_TEST_READY':str(ready)})
             try:
                 deadline=time.monotonic()+5
                 while not ready.exists() and process.poll() is None and time.monotonic()<deadline:time.sleep(.01)

@@ -4,9 +4,9 @@ import ast
 from pathlib import Path
 import re
 import unittest
-from fx240.i18n import SPANISH,translate,runtime_text
+from fx360.i18n import SPANISH,translate,runtime_text
 
-ROOT=Path(__file__).resolve().parents[1]/'src/fx240'
+ROOT=Path(__file__).resolve().parents[1]/'src/fx360'
 STRING=r'"(?:[^"\\]|\\.)*"|\x27(?:[^\x27\\]|\\.)*\x27'
 
 

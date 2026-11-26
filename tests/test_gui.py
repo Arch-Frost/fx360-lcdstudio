@@ -8,8 +8,8 @@ HAS_QT=importlib.util.find_spec('PySide6') is not None
 @unittest.skipUnless(HAS_QT,'Optional PySide6 desktop dependency is not installed')
 class DiagnosticTests(unittest.TestCase):
     def test_rows_show_same_snapshot_in_raw_and_lcd_formats(self):
-        from fx240.gui import diagnostic_rows
-        from fx240.telemetry import Metric
+        from fx360.gui import diagnostic_rows
+        from fx360.telemetry import Metric
         event={'temperature_decimals':1,'metrics':[Metric('ct','CPU Tctl',45.125,'C','sensor-source')]}
         rows=diagnostic_rows(event)
         self.assertEqual(rows[0]['raw'],'45.125 C')
@@ -19,8 +19,8 @@ class DiagnosticTests(unittest.TestCase):
         self.assertEqual(len(rows),4)
 
     def test_fahrenheit_target_keeps_raw_celsius(self):
-        from fx240.gui import diagnostic_rows
-        from fx240.telemetry import Metric
+        from fx360.gui import diagnostic_rows
+        from fx360.telemetry import Metric
         rows=diagnostic_rows({'temperature_decimals':1,'temperature_unit':'F',
                               'metrics':[Metric('ct','CPU Tctl',50,'C','synthetic')]})
         self.assertEqual(rows[0]['raw'],'50.000 C')
@@ -28,8 +28,8 @@ class DiagnosticTests(unittest.TestCase):
 
     def test_save_failure_is_visible_without_changing_valid_settings(self):
         from PySide6.QtCore import QCoreApplication
-        from fx240.gui import Bridge
-        from fx240.session import Settings
+        from fx360.gui import Bridge
+        from fx360.session import Settings
         from unittest.mock import Mock
         app=QCoreApplication.instance() or QCoreApplication([])
         store=Mock();store.warning='';store.save.side_effect=OSError('disk full')
@@ -53,8 +53,8 @@ class DiagnosticTests(unittest.TestCase):
 
     def test_worker_error_reaches_desktop_state(self):
         from PySide6.QtCore import QCoreApplication
-        from fx240.gui import Bridge
-        from fx240.session import Session,Settings
+        from fx360.gui import Bridge
+        from fx360.session import Session,Settings
         from unittest.mock import Mock
         app=QCoreApplication.instance() or QCoreApplication([])
         bridge=Bridge(Settings(),image_provider=Mock())
@@ -68,12 +68,12 @@ class DiagnosticTests(unittest.TestCase):
 
     def test_startup_automatically_selects_one_device_and_sends(self):
         from PySide6.QtCore import QCoreApplication
-        from fx240.gui import Bridge
-        from fx240.session import Settings
+        from fx360.gui import Bridge
+        from fx360.session import Settings
         from unittest.mock import Mock,patch
         app=QCoreApplication.instance() or QCoreApplication([])
         factory=Mock()
-        with patch('fx240.gui.find_devices',return_value=['/dev/fake']):
+        with patch('fx360.gui.find_devices',return_value=['/dev/fake']):
             bridge=Bridge(Settings(),session_factory=factory,image_provider=Mock())
         bridge.timer.stop()
         bridge.startup()
@@ -87,8 +87,8 @@ class DiagnosticTests(unittest.TestCase):
 
     def test_edit_during_transmission_configures_same_worker(self):
         from PySide6.QtCore import QCoreApplication
-        from fx240.gui import Bridge
-        from fx240.session import Settings
+        from fx360.gui import Bridge
+        from fx360.session import Settings
         from unittest.mock import Mock
         app=QCoreApplication.instance() or QCoreApplication([])
         factory=Mock()
@@ -104,12 +104,12 @@ class DiagnosticTests(unittest.TestCase):
 
     def test_ambiguous_device_startup_keeps_preview_without_output(self):
         from PySide6.QtCore import QCoreApplication
-        from fx240.gui import Bridge
-        from fx240.session import Settings
+        from fx360.gui import Bridge
+        from fx360.session import Settings
         from unittest.mock import Mock,patch
         app=QCoreApplication.instance() or QCoreApplication([])
         factory=Mock()
-        with patch('fx240.gui.find_devices',return_value=['/dev/a','/dev/b']):
+        with patch('fx360.gui.find_devices',return_value=['/dev/a','/dev/b']):
             bridge=Bridge(Settings(),session_factory=factory,image_provider=Mock())
         bridge.timer.stop()
         bridge.startup()
@@ -121,8 +121,8 @@ class DiagnosticTests(unittest.TestCase):
         from pathlib import Path
         import hashlib,json
         from PySide6.QtSvg import QSvgRenderer
-        import fx240.gui
-        root=Path(fx240.gui.__file__).parent/'assets/icons'
+        import fx360.gui
+        root=Path(fx360.gui.__file__).parent/'assets/icons'
         sources=json.loads((root/'sources.json').read_text())
         for name,record in sources.items():
             self.assertEqual(hashlib.sha256((root/name).read_bytes()).hexdigest(),record['sha256'])
@@ -139,9 +139,9 @@ class DiagnosticTests(unittest.TestCase):
 
     def test_stop_preserves_last_jpeg_and_its_sensor_sample(self):
         from PySide6.QtCore import QCoreApplication
-        from fx240.gui import Bridge,FrameProvider
-        from fx240.session import Session,Settings
-        from fx240.telemetry import Metric
+        from fx360.gui import Bridge,FrameProvider
+        from fx360.session import Session,Settings
+        from fx360.telemetry import Metric
         from PIL import Image
         app=QCoreApplication.instance() or QCoreApplication([])
         bridge=Bridge(Settings(),image_provider=FrameProvider())
@@ -172,14 +172,14 @@ os.environ['QT_QUICK_BACKEND']='software'
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtCore import QObject,QPointF,Qt
 from PySide6.QtTest import QTest
-from fx240.gui import create_engine,dispose_engine
-from fx240.session import Settings
+from fx360.gui import create_engine,dispose_engine
+from fx360.session import Settings
 app=QGuiApplication([])
 engine,bridge=create_engine(app,Settings(),provider=lambda:[])
 window=engine.rootObjects()[0]
-assert window.title()=='FX240 LCD STUDIO'
-assert app.applicationName()=='FX240 LCD STUDIO'
-assert app.desktopFileName()=='org.fx240lcdstudio'
+assert window.title()=='FX360 LCD STUDIO'
+assert app.applicationName()=='FX360 LCD STUDIO'
+assert app.desktopFileName()=='org.fx360lcdstudio'
 assert not app.windowIcon().isNull()
 assert window.findChild(QObject,'brandIcon')
 choice=window.findChild(QObject,'languageControl')
@@ -187,7 +187,7 @@ for theme in (0,1):
     bridge.setUiTheme('light' if theme else 'dark')
     app.processEvents()
     assert window.property('lightTheme')==bool(theme)
-    assert window.title()=='FX240 LCD STUDIO'
+    assert window.title()=='FX360 LCD STUDIO'
     assert window.findChild(QObject,'brandIcon').property('implicitWidth')>0
     assert bridge.session is None # application theme alone must not start/reconfigure output
     for page in (0,1,2,3):
@@ -237,9 +237,9 @@ os.environ['QT_QPA_PLATFORM']='offscreen'
 os.environ['QT_QUICK_BACKEND']='software'
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtCore import QObject,QPointF,QTimer
-from fx240.gui import create_engine,dispose_engine
-from fx240.session import Settings
-from fx240.telemetry import Metric
+from fx360.gui import create_engine,dispose_engine
+from fx360.session import Settings
+from fx360.telemetry import Metric
 app=QGuiApplication([])
 engine,bridge=create_engine(app,Settings(),provider=lambda:[Metric('ct','CPU Tctl',45.125,'C','synthetic')])
 bridge.start({},False)

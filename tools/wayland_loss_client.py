@@ -2,12 +2,12 @@
 """Synthetic client for reproduce_wayland_loss.py; never opens a real HID device."""
 import os,json
 from wayland_trial_files import open_trial_file, private_run_directory
-from fx240.session import Settings,Session
-from fx240.telemetry import Metric
-from fx240.media import encode
-from fx240.protocol import build_reports
-from fx240.idle import render_idle
-root=private_run_directory(os.environ['FX240_TRIAL_ROOT'])
+from fx360.session import Settings,Session
+from fx360.telemetry import Metric
+from fx360.media import encode
+from fx360.protocol import build_reports
+from fx360.idle import render_idle
+root=private_run_directory(os.environ['FX360_TRIAL_ROOT'])
 def record(event):
     with open_trial_file(root/'client-events.jsonl','a') as stream:stream.write(json.dumps(event)+'\n')
 idle=build_reports(encode(render_idle(),65,180))
@@ -21,15 +21,15 @@ class Bus:
 class Manager:
     def setTimeout(self,*args):pass
     def isValid(self):return False
-from fx240.guard import StandbyGuard
-from fx240.lifecycle import LifecycleTrace
+from fx360.guard import StandbyGuard
+from fx360.lifecycle import LifecycleTrace
 trace=LifecycleTrace(root/'lifecycle.jsonl')
 trace.emit('session-start')
-guard=StandbyGuard(trace=trace,transport_factory=lambda path:Device()).start() if os.environ.get('FX240_USE_GUARD')=='1' else None
+guard=StandbyGuard(trace=trace,transport_factory=lambda path:Device()).start() if os.environ.get('FX360_USE_GUARD')=='1' else None
 from PySide6.QtWidgets import QApplication
 from PySide6.QtCore import QTimer
-from fx240.gui import create_engine,dispose_engine
-from fx240.shutdown import ShutdownMonitor
+from fx360.gui import create_engine,dispose_engine
+from fx360.shutdown import ShutdownMonitor
 app=QApplication([]);app.setQuitOnLastWindowClosed(False)
 if app.platformName()!='wayland':raise RuntimeError('Owned trial requires the Wayland platform')
 def factory(settings,**kwargs):return Session(settings,transport_factory=lambda path:Device(),**kwargs)

@@ -9,10 +9,10 @@ import resource
 import threading
 import time
 from pathlib import Path
-from fx240 import gifstream
-from fx240.scene import default_scene,layer,scene_json
-from fx240.session import Session,Settings
-from fx240.telemetry import Metric
+from fx360 import gifstream
+from fx360.scene import default_scene,layer,scene_json
+from fx360.session import Session,Settings
+from fx360.telemetry import Metric
 
 
 def run(first,second=None,seconds=8):
@@ -41,7 +41,7 @@ def run(first,second=None,seconds=8):
             if time.monotonic()-started>=seconds:break
         elapsed=time.monotonic()-started;cpu=time.process_time()-cpu
     finally:session.stop();session.thread.join(5)
-    if session.thread.is_alive() or gifstream.statistics(session.thread).get('streams') or any(worker.name=='fx240-gif-stream' and worker.is_alive() for worker in threading.enumerate()):
+    if session.thread.is_alive() or gifstream.statistics(session.thread).get('streams') or any(worker.name=='fx360-gif-stream' and worker.is_alive() for worker in threading.enumerate()):
         raise RuntimeError('Runtime smoke resources did not close')
     ordered=sorted(samples)
     return {'renderer':'two media layers plus telemetry' if second else 'Focus plus GIF',

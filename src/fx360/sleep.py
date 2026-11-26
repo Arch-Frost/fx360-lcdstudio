@@ -27,7 +27,7 @@ class SleepMonitor(QObject):
             self.bridge._sleep_status = 'Suspend integration unavailable; standby before sleep is not guaranteed'
             self.bridge.changed.emit()
             return
-        reply = self.manager.call('Inhibit','sleep','FX240 Linux','Send LCD standby frame','delay')
+        reply = self.manager.call('Inhibit','sleep','FX360 Linux','Send LCD standby frame','delay')
         args = reply.arguments()
         if args and isinstance(args[0],QDBusUnixFileDescriptor) and args[0].isValid():
             self.fd = os.dup(args[0].fileDescriptor())

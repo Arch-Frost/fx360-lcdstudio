@@ -7,11 +7,11 @@ import tempfile
 import unittest
 from unittest.mock import Mock,patch
 from PIL import Image
-from fx240 import gifstream,typography
-from fx240.background import Background
-from fx240.focus import Focus
-from fx240.scene import default_scene,layer,scene_json,parse_scene
-from fx240.session import Settings,Session
+from fx360 import gifstream,typography
+from fx360.background import Background
+from fx360.focus import Focus
+from fx360.scene import default_scene,layer,scene_json,parse_scene
+from fx360.session import Settings,Session
 
 
 def make_gif(path,count=75):
@@ -28,7 +28,7 @@ class EditorPlaybackTests(unittest.TestCase):
             forbid=Mock(side_effect=AssertionError('No USB in playback tests'))
             session=Session(config,provider=lambda:[],transport_factory=forbid)
             counts=[];publish=session.publish
-            with patch('fx240.gifstream.inspect_gif',wraps=gifstream.inspect_gif) as inspected,patch('fx240.typography.load_font',wraps=typography.load_font) as loaded:
+            with patch('fx360.gifstream.inspect_gif',wraps=gifstream.inspect_gif) as inspected,patch('fx360.typography.load_font',wraps=typography.load_font) as loaded:
                 def capture(event):
                     publish(event)
                     if event['kind']=='frame':
@@ -67,7 +67,7 @@ class EditorPlaybackTests(unittest.TestCase):
             replacement=root/'replacement.gif';make_gif(replacement,5)
             os.utime(replacement,ns=(before.st_atime_ns,before.st_mtime_ns))
             os.replace(replacement,path)
-            with patch('fx240.gifstream.inspect_gif',wraps=gifstream.inspect_gif) as inspected:
+            with patch('fx360.gifstream.inspect_gif',wraps=gifstream.inspect_gif) as inspected:
                 changed=Background(path,0);changed.close();self.assertGreater(inspected.call_count,0)
             saved=root/'saved.gif';path.rename(saved);path.symlink_to(saved)
             with self.assertRaises(ValueError):Background(path,0)
@@ -79,7 +79,7 @@ class EditorPlaybackTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             path=Path(folder)/'font.ttf';path.write_bytes(Path(typography.resolve_font()).read_bytes())
             typography.resolve_font(path)
-            with patch('fx240.typography.load_font',wraps=typography.load_font) as loaded:
+            with patch('fx360.typography.load_font',wraps=typography.load_font) as loaded:
                 typography.resolve_font(path);loaded.assert_not_called()
                 path.write_bytes(b'invalid font')
                 with self.assertRaises(OSError):typography.resolve_font(path)
@@ -104,7 +104,7 @@ class EditorPlaybackTests(unittest.TestCase):
                 reader.start();reader.join(2)
                 self.assertFalse(reader.is_alive());self.assertNotIn('preparing',result)
                 return original(payload)
-            with patch('fx240.gifstream.inspect_gif',side_effect=inspect):
+            with patch('fx360.gifstream.inspect_gif',side_effect=inspect):
                 asset=Background(path,0);asset.close()
 
     def test_smooth_timing_shows_uniform_25fps_gif_frames_at_24fps_in_order(self):
@@ -168,5 +168,5 @@ class EditorPlaybackTests(unittest.TestCase):
     def test_eager_decode_rechecks_budget_on_actual_snapshot_after_classification(self):
         with tempfile.TemporaryDirectory() as folder:
             path=Path(folder)/'synthetic.gif';make_gif(path,2)
-            with patch('fx240.gifstream.acquire',return_value=None),patch('fx240.gifstream.MAX_PIXELS',1):
+            with patch('fx360.gifstream.acquire',return_value=None),patch('fx360.gifstream.MAX_PIXELS',1):
                 with self.assertRaises(ValueError):Background(path,0)

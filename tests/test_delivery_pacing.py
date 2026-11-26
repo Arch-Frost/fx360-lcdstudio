@@ -3,7 +3,7 @@
 import unittest
 from unittest.mock import patch
 from PIL import Image
-from fx240.session import Session,Settings
+from fx360.session import Session,Settings
 
 
 class DeliveryPacingTests(unittest.TestCase):
@@ -42,7 +42,7 @@ class DeliveryPacingTests(unittest.TestCase):
                 frames.append(event)
                 if len(frames)>=(2 if action else 4):session.stop()
         session.publish=capture
-        with patch('fx240.session.time.monotonic',side_effect=lambda:now[0]):session.run()
+        with patch('fx360.session.time.monotonic',side_effect=lambda:now[0]):session.run()
         self.assertIsNone(session.error)
         return session,starts,renders,frames,opened,closed
 

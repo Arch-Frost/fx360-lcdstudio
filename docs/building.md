@@ -10,37 +10,37 @@ For a system-managed local installation on Arch x86_64:
 
 ```bash
 sudo pacman -Syu --needed base-devel git
-git clone https://github.com/sebitaandrut/fx240-lcdstudio.git
-cd fx240-lcdstudio/packaging/arch
+git clone https://github.com/Arch-Frost/fx360-lcdstudio.git
+cd fx360-lcdstudio/packaging/arch
 makepkg -s
 sudo pacman -U "$(makepkg --packagelist)"
-fx240-lcd-studio self-test
+fx360-lcd-studio self-test
 ```
 
-Run `makepkg` as your normal user. It fetches source and checksum-verified dependency wheels, then builds offline in an isolated environment. The recipe currently targets CPython 3.14 and x86_64; Python is a build dependency, not a runtime requirement of the installed standalone executable. This local `-git` package follows the repository's current main branch; it is not an AUR publication or a stable release. Binary redistribution still requires the dependency/license review.
+Run `makepkg` as your normal user. It fetches source and checksum-verified dependency wheels, then builds offline in an isolated environment. The recipe currently targets CPython 3.14 and x86_64; Python is a build dependency, not a runtime requirement of the installed standalone executable. This local `-git` package follows the repository's current main branch; it is not an AUR publication or a stable release. To build exactly a commit you have reviewed, pass its full hash: `FX360_SOURCE_REF=commit=<40-character hash> makepkg -s`. The commit must already be pushed to the fork, because the recipe clones from GitHub. Binary redistribution still requires the dependency/license review.
 
-The package installs `/usr/bin/fx240-lcd-studio`, the `fx240` alias, a menu launcher, the approved icon, and license notices. Open **FX240 LCD STUDIO** from your application menu, or run `fx240-lcd-studio gui`. The package does not enable autostart or change USB permissions.
+The package installs `/usr/bin/fx360-lcd-studio`, the `fx360` alias, a menu launcher, the approved icon, and license notices. Open **FX360 LCD STUDIO** from your application menu, or run `fx360-lcd-studio gui`. The package does not enable autostart or change USB permissions.
 
-Close any previous Studio instance before opening the installed one. To migrate an existing login entry, disable and re-enable **Start at login** from the installed application so it points to `/usr/bin/fx240-lcd-studio`. Existing preferences remain in your user configuration directory. Remove the package with `sudo pacman -R fx240-lcd-studio-git`; personal preferences and any opt-in user autostart entry are separate, so disable startup before uninstalling.
+Close any previous Studio instance before opening the installed one. To migrate an existing login entry, disable and re-enable **Start at login** from the installed application so it points to `/usr/bin/fx360-lcd-studio`. Existing preferences remain in your user configuration directory. Remove the package with `sudo pacman -R fx360-lcd-studio-git`; personal preferences and any opt-in user autostart entry are separate, so disable startup before uninstalling.
 
 The package build, installation, installed self-test, and removal passed in an [Arch CI container](https://github.com/sebitaandrut/fx240-lcdstudio/actions/runs/41376359529). Native desktop/USB operation of the system-installed package on a user PC remains a separate check.
 
 ### Build the release candidate
 
-On Arch x86_64, check out the release tag and use it for both the recipe and its source. Use a fresh build directory so the package list only refers to this build.
+On Arch x86_64, check out the release tag and use it for both the recipe and its source. The tag must exist in the fork; until release tags are pushed there, pin a commit as shown above instead. Use a fresh build directory so the package list only refers to this build.
 
 ```bash
 sudo pacman -Syu --needed base-devel git
-git clone --branch v0.3.0rc3 --single-branch https://github.com/sebitaandrut/fx240-lcdstudio.git fx240-lcdstudio-rc3
-cd fx240-lcdstudio-rc3/packaging/arch
-export FX240_SOURCE_REF=tag=v0.3.0rc3
+git clone --branch v0.3.0rc3 --single-branch https://github.com/Arch-Frost/fx360-lcdstudio.git fx360-lcdstudio-rc3
+cd fx360-lcdstudio-rc3/packaging/arch
+export FX360_SOURCE_REF=tag=v0.3.0rc3
 makepkg -s
 sudo pacman -U "$(makepkg --packagelist)"
-unset FX240_SOURCE_REF
-fx240-lcd-studio self-test
+unset FX360_SOURCE_REF
+fx360-lcd-studio self-test
 ```
 
-This upgrades the existing `fx240-lcd-studio-git` package and uses the same per-user preferences and saved designs. Close any running Studio instance, including the tray, before replacing the package. After installation, verify the saved designs, editor shortcuts, and physical LCD. Test long GIF playback with the defaults of 24 FPS and a 2 ms inter-report delay. Repeat suspend/resume with output active and paused, and check login startup and standby across reboot and shutdown. Report tearing separately from playback stalls. See [validation and limits](validation.md).
+This upgrades the existing `fx360-lcd-studio-git` package and uses the same per-user preferences and saved designs. Close any running Studio instance, including the tray, before replacing the package. After installation, verify the saved designs, editor shortcuts, and physical LCD. Test long GIF playback with the defaults of 24 FPS and a 2 ms inter-report delay. Repeat suspend/resume with output active and paused, and check login startup and standby across reboot and shutdown. Report tearing separately from playback stalls. See [validation and limits](validation.md).
 
 RC3 uses the same design format as RC2 and reads existing RC1 designs. RC1 cannot read designs saved with the brightness field introduced in RC2. If you plan to switch back to RC1, keep a copy of your RC1 configuration or use a separate configuration directory for the candidate. During lifecycle testing, verify that the active design's brightness is reapplied when LCD output resumes.
 
@@ -63,8 +63,8 @@ Initial hardware trials used Arch Linux, Python 3.14.9, Qt/PySide 6.12.0, Pillow
 Clone the public repository and build inside a dedicated environment:
 
 ```bash
-git clone https://github.com/sebitaandrut/fx240-lcdstudio.git
-cd fx240-lcdstudio
+git clone https://github.com/Arch-Frost/fx360-lcdstudio.git
+cd fx360-lcdstudio
 python3 -m venv .venv-build
 .venv-build/bin/python -m pip install -r packaging/requirements-build.txt
 .venv-build/bin/python -m pip install --no-deps --no-build-isolation .
@@ -79,16 +79,16 @@ The normal application needs Pillow and, for the GUI, PySide6 Essentials (which 
 
 ## 3. Verify and run the result
 
-The one-file result is `dist/fx240-lcd-studio`. These commands work without activating the build environment:
+The one-file result is `dist/fx360-lcd-studio`. These commands work without activating the build environment:
 
 ```bash
-./dist/fx240-lcd-studio self-test
-./dist/fx240-lcd-studio --help
-./dist/fx240-lcd-studio sensors
-./dist/fx240-lcd-studio
+./dist/fx360-lcd-studio self-test
+./dist/fx360-lcd-studio --help
+./dist/fx360-lcd-studio sensors
+./dist/fx360-lcd-studio
 ```
 
-The last command opens Studio and automatically sends to a uniquely identified FX240, as the source application does. Close any other LCD sender first. The `self-test` command is different: it uses synthetic sensors, software rendering, and a headless window. It checks QML, four pages, fonts, SVG assets, rendered frames, and orderly worker shutdown without sending to USB or writing preferences. Expect a JSON result with `frozen: true`, `errors: []`, and `hid_open_attempts: 0`. This check does not validate native Wayland/X11 rendering, tray behavior, actual USB access, suspend, or physical FPS.
+The last command opens Studio and automatically sends to a uniquely identified FX360, as the source application does. Close any other LCD sender first. The `self-test` command is different: it uses synthetic sensors, software rendering, and a headless window. It checks QML, four pages, fonts, SVG assets, rendered frames, and orderly worker shutdown without sending to USB or writing preferences. Expect a JSON result with `frozen: true`, `errors: []`, and `hid_open_attempts: 0`. This check does not validate native Wayland/X11 rendering, tray behavior, actual USB access, suspend, or physical FPS.
 
 For a stricter independence check, copy the executable outside the source tree, change to an unrelated directory, and run it with the build environment deactivated and `PYTHONPATH` unset. The recorded local check used `/tmp` as the working directory with `VIRTUAL_ENV` and `PYTHONPATH` removed; it passed on the same Arch machine, not on a clean machine.
 
@@ -96,16 +96,16 @@ The one-file format extracts its runtime to a temporary directory while running.
 
 ```bash
 .venv-build/bin/python tools/build_binary.py --onedir
-./dist/fx240-lcd-studio/fx240-lcd-studio self-test
+./dist/fx360-lcd-studio/fx360-lcd-studio self-test
 ```
 
-For a directory build, keep the **entire** `dist/fx240-lcd-studio/` folder together. The two formats share an output name: move the previous output aside before switching formats. Keep build logs and the generated `build/build-environment.json` when reporting failures. The helper never enables login startup or edits the user's settings.
+For a directory build, keep the **entire** `dist/fx360-lcd-studio/` folder together. The two formats share an output name: move the previous output aside before switching formats. Keep build logs and the generated `build/build-environment.json` when reporting failures. The helper never enables login startup or edits the user's settings.
 
 ## 4. Desktop integration and permissions
 
-The executable uses the same preference file as the source app, at `$XDG_CONFIG_HOME/fx240-linux/settings.json`, defaulting to `~/.config/fx240-linux/settings.json`. Keep the executable in a permanent location before enabling **Settings → Start at login → Minimized in tray**. This opt-in setting installs a per-user desktop entry; it runs after graphical login, not before login. Disable it in Settings to remove the managed entry. Moving the executable requires disabling and enabling the option again from its new location. Source-mode startup similarly depends on keeping its installed environment in place.
+The executable uses the same preference file as the source app, at `$XDG_CONFIG_HOME/fx360-linux/settings.json`, defaulting to `~/.config/fx360-linux/settings.json`. Keep the executable in a permanent location before enabling **Settings → Start at login → Minimized in tray**. This opt-in setting installs a per-user desktop entry; it runs after graphical login, not before login. Disable it in Settings to remove the managed entry. Moving the executable requires disabling and enabling the option again from its new location. Source-mode startup similarly depends on keeping its installed environment in place.
 
-Run `./dist/fx240-lcd-studio gui --start-minimized` to try minimized startup. Without a tray host, the window remains accessible through the taskbar. For OS shutdown/reboot validation, leave the desktop-autostarted instance running: development-launched instances failed standby, while initial autostarted warm-reboot and full-shutdown trials passed. The exact termination difference is unproven. See [validation and limits](validation.md) and the [freedesktop autostart specification](https://specifications.freedesktop.org/autostart/latest/). Initial packaged suspend/resume checks with active and manually paused output were subsequently owner-reported as successful; repeated cycles remain pending.
+Run `./dist/fx360-lcd-studio gui --start-minimized` to try minimized startup. Without a tray host, the window remains accessible through the taskbar. For OS shutdown/reboot validation, leave the desktop-autostarted instance running: development-launched instances failed standby, while initial autostarted warm-reboot and full-shutdown trials passed. The exact termination difference is unproven. See [validation and limits](validation.md) and the [freedesktop autostart specification](https://specifications.freedesktop.org/autostart/latest/). Initial packaged suspend/resume checks with active and manually paused output were subsequently owner-reported as successful; repeated cycles remain pending.
 
 Packaging does not grant access to `/dev/hidrawN`. Identify the LCD interface and configure access for your distribution; device numbering can change. The transport validates identity and takes a cooperative lock. Do not run the whole GUI as root to bypass access errors. See [the protocol](protocol.md) and [usage](desktop.md) for output behavior.
 

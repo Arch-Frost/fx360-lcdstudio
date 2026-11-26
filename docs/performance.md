@@ -69,7 +69,7 @@ For a no-USB resource exercise:
 
 ```bash
 PYTHONPATH=src .venv/bin/python tools/profile_desktop.py \
-  --duration 3600 --warmup 60 --output /tmp/fx240-profile.json
+  --duration 3600 --warmup 60 --output /tmp/fx360-profile.json
 ```
 
 This offscreen synthetic tool is not a native LCD endurance test. `tools/analyze_counter_video.py` optionally decodes private diagnostic footage using the matching host trial boundaries and a calibrated crop; install `.[analysis]` only for analysis. Preserve confidence sensitivity and visibility context. Review every output before sharing, and do not equate video container FPS with physical exposures.

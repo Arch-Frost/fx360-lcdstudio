@@ -29,8 +29,8 @@ Image composition creates a fresh LCD canvas. Regression checks verify that sour
 From the repository root:
 
 ```bash
-.venv/bin/python tools/audit_privacy.py --output /tmp/fx240-privacy-candidates.json
-.venv/bin/python tools/audit_privacy.py --artifact dist/fx240-lcd-studio --output /tmp/fx240-binary-candidates.json
+.venv/bin/python tools/audit_privacy.py --output /tmp/fx360-privacy-candidates.json
+.venv/bin/python tools/audit_privacy.py --artifact dist/fx360-lcd-studio --output /tmp/fx360-binary-candidates.json
 ```
 
 The executable inspection needs the build extra/PyInstaller. Repeat `--artifact` for a wheel or source ZIP. Reports contain candidate categories and locations, never matched credentials or identity strings. Exit code 1 means candidates need review; upstream font/dependency notices can legitimately trigger it. Do not publish raw reports automatically, because filenames and paths added in future work may themselves be private.
