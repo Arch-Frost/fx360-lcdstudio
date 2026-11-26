@@ -4,7 +4,8 @@
 
 - Rename the project for the ID-COOLING FX360 LCD: application name, Python module and CLI (`fx360`), pacman package (`fx360-lcd-studio-git`), executable, desktop entry, icon, and configuration/state directories (`fx360-linux`).
 - Point the PKGBUILD, documentation, and security contact at the fork.
-- No device protocol, USB identity, or output-default changes. Historical entries below describe upstream FX240 testing.
+- Send `CRT\0\0DIS` once whenever LCD output opens, including CLI `--send`. Another controller (for example SignalRGB on exit) can hand the panel back to its standalone mode with `CRT\0\0HAN`, after which images were silently ignored. On one FX360, sending `DIS` restored image display.
+- No USB identity or output-default changes. Historical entries below describe upstream FX240 testing.
 
 ## 0.3.0rc3 — release candidate
 

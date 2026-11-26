@@ -9,6 +9,7 @@ import time
 from .dashboard import render
 from .media import load
 from .player import play, summary
+from .protocol import build_display_report
 from .telemetry import collect
 from .transport import Hidraw
 from .overlay import TelemetryOverlay
@@ -128,6 +129,7 @@ def main(argv=None):
         playback_start = time.monotonic()
         if args.send:
             with Hidraw(args.device) as device:
+                device.send([build_display_report()], args.delay_ms)
                 samples = play(frame_at, args.duration, device, args.delay_ms, args.quality, args.rotation)
         else:
             samples = play(frame_at, args.duration, None, args.delay_ms, args.quality, args.rotation)

@@ -8,7 +8,7 @@ from fx360.session import Session,Settings
 
 class DeliveryPacingTests(unittest.TestCase):
     def exercise(self,action=None,origin=0.0):
-        now=[origin];starts=[];renders=[];frames=[];closed=[];opened=[]
+        now=[origin];starts=[];renders=[];frames=[];closed=[];opened=[];mode_entries=[]
         costs=(.001,.015,.002,.020)
         class Theme:
             def __init__(self,*args,**kwargs):pass
@@ -20,7 +20,10 @@ class DeliveryPacingTests(unittest.TestCase):
             def __enter__(self):
                 assert self.asserted;opened.append(1);return self
             def __exit__(self,*args):closed.append(1)
-            def send(self,*args):starts.append(now[0]);now[0]+=.008;return 8,[]
+            def send(self,reports,*args):
+                # Record the one-off display-mode entry separately from paced image bursts.
+                if reports[0][5:8]==b'DIS':mode_entries.append(len(starts));return 0,[]
+                starts.append(now[0]);now[0]+=.008;return 8,[]
         session=Session(Settings(device='/dev/hidraw999'),send=True,provider=lambda:[],transport_factory=Device,theme_factory=Theme)
         class Control:
             stopped=False;triggered=False
@@ -44,6 +47,8 @@ class DeliveryPacingTests(unittest.TestCase):
         session.publish=capture
         with patch('fx360.session.time.monotonic',side_effect=lambda:now[0]):session.run()
         self.assertIsNone(session.error)
+        self.assertEqual(len(mode_entries),len(opened)) # DIS once per device open
+        self.assertEqual(mode_entries[0],0) # before the first image burst
         return session,starts,renders,frames,opened,closed
 
     def test_variable_render_cost_does_not_shift_scheduled_usb_bursts(self):

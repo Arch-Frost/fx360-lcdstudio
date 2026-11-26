@@ -43,6 +43,12 @@ Six packets for a different USB address were excluded before protocol analysis. 
 
 The focused [tearing investigation](tearing.md) separates spatial discontinuities from fading and timing irregularity and records the limits of the subsequent static software review.
 
+## Display mode entry
+
+Studio sends one `DIS` report each time it opens LCD output, before any brightness or image report: `CRT\0\0DIS`, zero-padded to 1024 bytes. SignalRGB's `ID-Cooling-FX-LCD` plugin sends the same report, followed by a `LIG` brightness report, when it initializes the device. When it shuts down, it sends `CRT\0\0CLE` with `44 43` at offsets 10–11, then `CRT\0\0HAN`.
+
+On one FX360 LCD, after SignalRGB's shutdown sequence, Studio opened the device and streamed `DRA` images for over a minute without write errors, but the panel showed nothing. After a single `DIS` report, the next image appeared immediately and later Studio sessions displayed normally. `HAN` therefore appears to return the panel to its standalone mode, and `DIS` to re-enter host image mode. These meanings are inferred from that one trial and the plugin's usage, not from a specification. Studio does not send `CLE` or `HAN`.
+
 ## Display brightness
 
 A separate official-app capture contained 39 brightness reports. The 1024-byte payload starts with `CRT\0\0LIG` at offsets 0–7, followed by two zero bytes and one level byte at offset 10. The remaining bytes were zero. Observed levels ranged from 0 to 100. At levels 0 and 100, 39 distinct JPEG payloads were identical byte for byte across both levels. The owner observed the LCD dim and brighten as the official setting changed.

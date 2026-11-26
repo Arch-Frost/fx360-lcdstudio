@@ -5,6 +5,12 @@ REPORT_SIZE = 1024
 HEADER_SIZE = 32
 
 
+def build_display_report() -> bytes:
+    """Enter host image mode. Another controller's CRT HAN hands the panel back to
+    its standalone mode, after which DRA images are ignored until DIS is sent."""
+    return b"CRT\x00\x00DIS".ljust(REPORT_SIZE, b"\x00")
+
+
 def validate_brightness(level: int) -> None:
     if type(level) is not int or not 0 <= level <= 100:
         raise ValueError("Invalid LCD brightness level")
