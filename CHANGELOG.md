@@ -5,6 +5,7 @@
 - Rename the project for the ID-COOLING FX360 LCD: application name, Python module and CLI (`fx360`), pacman package (`fx360-lcd-studio-git`), executable, desktop entry, icon, and configuration/state directories (`fx360-linux`).
 - Point the PKGBUILD, documentation, and security contact at the fork.
 - Send `CRT\0\0DIS` once whenever LCD output opens, including CLI `--send`. Another controller (for example SignalRGB on exit) can hand the panel back to its standalone mode with `CRT\0\0HAN`, after which images were silently ignored. On one FX360, sending `DIS` restored image display.
+- Apply 100% LCD brightness whenever output opens for designs without a saved level, including the built-in designs. Previously these kept the panel's current level, which came back dim after a PC restart.
 - Document SignalRGB coexistence, including its fixed brightness of 25.
 - Tested on one FX360 LCD under Arch Linux: package build, self-test, live LCD output, and sensors. Lifecycle and endurance checks remain pending; see [validation](docs/validation.md#fx360-fork-checks).
 - No USB identity or output-default changes. Historical entries below describe upstream FX240 testing.

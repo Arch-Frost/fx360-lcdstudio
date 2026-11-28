@@ -21,8 +21,9 @@ class DeliveryPacingTests(unittest.TestCase):
                 assert self.asserted;opened.append(1);return self
             def __exit__(self,*args):closed.append(1)
             def send(self,reports,*args):
-                # Record the one-off display-mode entry separately from paced image bursts.
+                # Record one-off mode/brightness reports separately from paced image bursts.
                 if reports[0][5:8]==b'DIS':mode_entries.append(len(starts));return 0,[]
+                if reports[0][5:8]==b'LIG':return 0,[]
                 starts.append(now[0]);now[0]+=.008;return 8,[]
         session=Session(Settings(device='/dev/hidraw999'),send=True,provider=lambda:[],transport_factory=Device,theme_factory=Theme)
         class Control:

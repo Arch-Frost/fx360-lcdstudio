@@ -53,9 +53,11 @@ class SessionTests(unittest.TestCase):
         factory.assert_called_once_with('/dev/fake')
         manager.__exit__.assert_called_once()
         from fx360.protocol import build_display_report
+        from fx360.protocol import build_brightness_report
         self.assertEqual(device.send.call_args_list[0].args[0],[build_display_report()])
-        reports,delay=device.send.call_args_list[1].args
-        self.assertEqual(device.send.call_count,3) # display mode, telemetry, then standby
+        self.assertEqual(device.send.call_args_list[1].args[0],[build_brightness_report(100)])
+        reports,delay=device.send.call_args_list[2].args
+        self.assertEqual(device.send.call_count,4) # display mode, full brightness, telemetry, then standby
         self.assertTrue(all(len(report)==1024 for report in reports))
         self.assertEqual(delay,2)
         self.assertEqual(session.frames,1)
@@ -142,14 +144,14 @@ class OutputLifecycleTests(unittest.TestCase):
         self.assertEqual([e['sent'] for e in frames],[True,False,False,True])
         self.assertEqual(manager.__enter__.call_count,2)
         self.assertEqual(manager.__exit__.call_count,2)
-        self.assertEqual(device.send.call_count,6) # per open: display mode, live frame, standby
+        self.assertEqual(device.send.call_count,8) # per open: display mode, brightness, live frame, standby
         from fx360.media import encode
         from fx360.protocol import build_display_report, build_reports
         from fx360.idle import render_idle
         idle=build_reports(encode(render_idle(),65,180))
         sent=[call.args[0] for call in device.send.call_args_list]
-        self.assertEqual([index for index,batch in enumerate(sent) if batch==[build_display_report()]],[0,3])
-        self.assertEqual(sent[2],idle)
+        self.assertEqual([index for index,batch in enumerate(sent) if batch==[build_display_report()]],[0,4])
+        self.assertEqual(sent[3],idle)
         self.assertEqual(sent[-1],idle)
 
     def test_suspend_sends_standby_and_resume_preserves_requested_output(self):
@@ -187,7 +189,7 @@ class OutputLifecycleTests(unittest.TestCase):
 
     def test_idle_failure_is_reported_and_transport_is_closed(self):
         session,device,manager=self.make_session()
-        device.send.side_effect=[(1,[]),(1,[]),OSError('unplugged during standby')] # display mode, frame, standby
+        device.send.side_effect=[(1,[]),(1,[]),(1,[]),OSError('unplugged during standby')] # display mode, brightness, frame, standby
         def publish(event):
             if event['kind']=='frame':session.stop()
         session.publish=publish
@@ -229,14 +231,16 @@ class LiveConfigurationTests(unittest.TestCase):
         self.assertEqual(manager.__enter__.call_count, 2)
         reports = [call.args[0] for call in device.send.call_args_list]
         # Each device open re-enters host image mode before any brightness or image report.
-        self.assertEqual([index for index, batch in enumerate(reports) if batch[0][5:8] == b'DIS'], [0, 6])
+        self.assertEqual([index for index, batch in enumerate(reports) if batch[0][5:8] == b'DIS'], [0, 7])
         self.assertEqual(reports[0][0], b'CRT\x00\x00DIS' + bytes(1016))
-        self.assertEqual([index for index, batch in enumerate(reports) if batch[0][5:8] == b'LIG'], [2, 7, 9])
-        self.assertEqual(reports[2], [build_brightness_report(50)])
-        self.assertEqual(reports[7], reports[2])
-        self.assertEqual(reports[9], [build_brightness_report(100)])
-        self.assertEqual(reports[2][0][:11], b'CRT\x00\x00LIG\x00\x002')
-        self.assertEqual(reports[2][0][11:], bytes(1013))
+        # A design without a saved level opens at full brightness; the panel keeps no level across power cycles.
+        self.assertEqual([index for index, batch in enumerate(reports) if batch[0][5:8] == b'LIG'], [1, 3, 8, 10])
+        self.assertEqual(reports[1], [build_brightness_report(100)])
+        self.assertEqual(reports[3], [build_brightness_report(50)])
+        self.assertEqual(reports[8], reports[3])
+        self.assertEqual(reports[10], [build_brightness_report(100)])
+        self.assertEqual(reports[3][0][:11], b'CRT\x00\x00LIG\x00\x002')
+        self.assertEqual(reports[3][0][11:], bytes(1013))
         for valid in (0, 49, 100):
             self.assertEqual(build_brightness_report(valid)[10], valid)
         for invalid in (-1, 101, 50.0, True):
@@ -266,7 +270,7 @@ class LiveConfigurationTests(unittest.TestCase):
         self.assertEqual(events[1]['temperature_unit'],'F')
         self.assertIsNotNone(events[2]['config_error'])
         self.assertIsNone(session.error)
-        self.assertEqual(device.send.call_count,5) # display mode, 3 live frames and final standby only
+        self.assertEqual(device.send.call_count,6) # display mode, brightness, 3 live frames and final standby only
         manager.__enter__.assert_called_once()
         manager.__exit__.assert_called_once()
 

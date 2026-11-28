@@ -41,7 +41,7 @@ class JpegSamplingTests(unittest.TestCase):
             def __enter__(self):return self
             def __exit__(self,*args):pass
             def send(self,reports,delay):
-                if reports[0][5:8]==b'DIS':return 0,[]
+                if reports[0][5:8] in (b'DIS',b'LIG'):return 0,[]
                 data=b''.join(reports);end=int.from_bytes(data[8:12],'big')
                 with Image.open(io.BytesIO(data[32:end])) as image:
                     uploads.append(JpegImagePlugin.get_sampling(image))

@@ -80,7 +80,7 @@ with tempfile.TemporaryDirectory() as folder:
     assert brightness.isVisible() and brightness.property('value')==100
     brightness.setProperty('value',37)
     assert QMetaObject.invokeMethod(brightness,'moved')
-    wait(lambda:Transport.brightness==[37])
+    wait(lambda:Transport.brightness==[100,37]) # full brightness on open, then the trial
     assert workspace.model.lcdBrightness==37 and bridge.settings==baseline
     edit(22);assert bridge.settings==baseline
     workspace.model.updateSelected({'rotation':90})
@@ -115,7 +115,7 @@ with tempfile.TemporaryDirectory() as folder:
     assert len(bridge.contentLabels)==5
     assert workspace.model.payload()==valid
     assert Transport.opens==1 and Transport.maximum==1
-    assert Transport.brightness==[37,100]
+    assert Transport.brightness==[100,37,100]
     assert '"lcd_brightness":37' in workspace.store.profiles[0]['scene']
     # Apply commits only after the main sender accepts the saved scene.
     assert live.start();edit(24)

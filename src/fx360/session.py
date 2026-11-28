@@ -216,7 +216,6 @@ class Session:
         config = self.settings
         manager = device = None
         theme=None
-        last_brightness = (None, None)
         applied_brightness = None
         display_ready = False
 
@@ -321,12 +320,13 @@ class Session:
                             device.send([build_display_report()], config.delay_ms)
                             display_ready = True
                         level = theme.scene.get('lcd_brightness') if config.layout_mode == 'editor' else None
-                        if level is None and last_brightness[0] == config.device and last_brightness[1] != 100:
+                        # The panel does not keep a level across power cycles, and other
+                        # controllers leave their own; designs without one get full brightness.
+                        if level is None:
                             level = 100
-                        if level is not None and level != applied_brightness:
+                        if level != applied_brightness:
                             device.send([build_brightness_report(level)], config.delay_ms)
                             applied_brightness = level
-                            last_brightness = (config.device, level)
                         tx,_ = device.send(reports,config.delay_ms)
                         sent = True
                     except Exception as error:
